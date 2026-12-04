@@ -1,0 +1,63 @@
+# Place this file at .github/workflows/build-pdf.yml
+#
+# Compiles the LaTeX source with latexmk (pdfLaTeX, full TeX Live) and
+# publishes the resulting PDF to the `pdf` branch. The `pdf` branch is
+# rebuilt from scratch on every run (a single commit), so PDF binaries
+# never pile up in the repository history.
+
+name: Build PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.tex"
+      - ".github/workflows/build-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Path of the root .tex file, relative to the repository root.
+  TEX_FILE: Breuil_GL2_II_English.tex
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: ${{ env.TEX_FILE }}
+          work_in_root_file_dir: true
+
+      - name: Push PDF to the pdf branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pdf="${TEX_FILE%.tex}.pdf"
+          test -f "$pdf" || { echo "::error::$pdf was not produced"; exit 1; }
+
+          publish="$(mktemp -d)"
+          cp "$pdf" "$publish/"
+          cd "$publish"
+
+          git init -q -b pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Build $(basename "$pdf") from ${GITHUB_SHA::7}"
+          git push --force -q \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            pdf
+
+          echo "Published $(basename "$pdf") to the pdf branch" >> "$GITHUB_STEP_SUMMARY"
