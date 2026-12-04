@@ -85,12 +85,13 @@ reduction modulo $p$.
 \textit{AMS 2000 Mathematics subject classification:} Primary 11F33; 11F70; 11F80; 11F85
 \end{abstract}
 
+\setcounter{tocdepth}{2}
 \tableofcontents
 
 %======================================================================
 \section{Introduction}
 
-A natural question, raised for instance in [\textbf{3}] but also raised
+A natural question, mentioned for instance in [\textbf{3}] but also raised
 independently by several mathematicians, is whether there exists a continuous
 $p$-adic analogue of the classical local Langlands correspondence for $\GL_n$
 over an archimedean field.\tr{The original reads \emph{archim\'edien};
@@ -299,8 +300,8 @@ In \S\,3, we define the representations $V_{k,a_p}$ (\S\,3.1) and $\Pk_{k,a_p}$
 (\S\,3.2), we state the conjectures on $\Tk_{k,a_p}$ and
 $\Tk_{k,a_p}\otimes\Fpb$, and we show that the case $k\leqslant p+1$ is easy
 (\S\,3.3). In \S\,4, we prove the first part of Theorem~\ref{thm:1.3}, which
-amounts to showing that if $(T-a_p)(f)$ is integral, then $f$ need not be
-integral but at least has bounded denominators (\S\,4.1), which we check `by
+amounts to showing that if $(T-a_p)(f)$ is integral, then $f$ is perhaps not
+integral, but at least has bounded denominators (\S\,4.1), which we check `by
 hand' in \S\,4.2 in the cases considered. In \S\,5, we prove the second part of
 Theorem~\ref{thm:1.3} as well as Theorem~\ref{thm:1.4}. We begin by finding an
 obvious representation of $\GL_2(\Q_p)$ over $\Fpb$ of which
@@ -413,8 +414,7 @@ acts via its natural action on $R^2$, and we send
 \mat{p}{0}{0}{p}\in Z
 \]
 to the identity. We identify $\uSym^{k-2}R^2$ with the $R$-module
-$\bigoplus_{i=0}^{k-2}Rx^{k-2-i}y^i$\tr{The original has $x^{r-i}$, an evident
-misprint.} of homogeneous polynomials of degree $k-2$ in $x$ and $y$ with
+$\bigoplus_{i=0}^{k-2}Rx^{r-i}y^i$\tr{Sic; $x^{k-2-i}$ is evidently meant.} of homogeneous polynomials of degree $k-2$ in $x$ and $y$ with
 coefficients in $R$, the left action of $K$ being given explicitly by
 \[
 \mat{a}{b}{c}{d}x^{k-2-i}y^i=(ax+cy)^{k-2-i}(bx+dy)^i\qquad\forall i.
@@ -833,7 +833,7 @@ representation of $\Galp$ over $\Qpb$ and $D$ its associated filtered module (so
 that $V\simeq\Hom_{\varphi,\Fil^\cdot}(D,B_\cris)$). Then $V$ has as Hodge--Tate
 weights two distinct integers $(k_1,k_2)$ with $k_1<k_2$. Denote by
 $\mathrm{Alg}(V)$ the algebraic representation of $\GL_2(\Q_p)$ with highest
-weight $(k_1,k_2-1)$, and by $\mathrm{Lisse}(V)$ the smooth (\emph{lisse})
+weight $(k_1,k_2-1)$, and by $\mathrm{Lisse}(V)$\tr{\emph{Lisse} = smooth.} the smooth
 irreducible representation of $\GL_2(\Q_p)$ corresponding, under the Hecke
 correspondence, to the unramified Weil representation sending the arithmetic
 Frobenius to the semisimplification of $\varphi$ (the Frobenius on $D$). Then one
@@ -1162,7 +1162,7 @@ Since
 p\,\Big|\binom{k-2}{k-1-p},\qquad p\,\Big|\binom{k-3}{k-1-p}\quad\text{and}\quad
 p^{k-1-p}c^{m-2}_i\in p^n\Zpb\quad\forall i
 \]
-(we use $k>p+2$ here), the equation $C^{m-1}_{k-1-p,[\mu]_{m-1}}\in p^n\Zpb$
+(we use $k>p+2$ \emph{here}), the equation $C^{m-1}_{k-1-p,[\mu]_{m-1}}\in p^n\Zpb$
 implies $-a_pc^{m-1}_{k-1-p}\in p^n\Zpb$. Hence $c^{m-1}_{k-2}\in(p^n/a_p)\Zpb$,
 since
 \[
@@ -1561,19 +1561,19 @@ $\tilde f^0_{n-2}$ exactly as in the previous proof. It is clear that we have
 Let us show that $\ov{T^+(\tilde f^0_{n-2})}=0$. The only coordinates which might
 not be zero are
 \[
-\sum_{i=1}^{k-2}\ov{ip\tilde c^{\,n-2}_{i,\mu}}(-\lambda)^{i-1}=\sum_{i=1}^{k-2}\ov{ipc^{n-2}_{i,\mu}}(-\lambda)^{i-1}
+\sum_{i=1}^{k-2}i\ov{p\tilde c^{\,n-2}_{i,\mu}}(-\lambda)^{i-1}=\sum_{i=1}^{k-2}i\ov{pc^{n-2}_{i,\mu}}(-\lambda)^{i-1}
 \]
 ($\mu\in I_{n-2}$, $\lambda\in\F_p$, and with obvious notation). From
 $\ov{T^-(f^0_n)+T^+(f^0_{n-2})}=0$, we get, for all $\mu,\lambda$,
 \begin{gather*}
 (k-2)\ov{\sum_{\nu\in\F_p}c^n_{k-2,\mu+p^{n-2}[\lambda]+p^{n-1}[\nu]}[\nu]^{k-3}}
-+\sum_{i=1}^{k-2}\ov{ipc^{n-2}_{i,\mu}}(-\lambda)^{i-1}=0,\\
-\binom{k-2}{p}\ov{\sum_{\nu\in\F_p}c^n_{k-2,\mu+p^{n-2}[\lambda]+p^{n-1}[\nu]}[\nu]^{k-2-p}}=0;
++\sum_{i=1}^{k-2}i\ov{pc^{n-2}_{i,\mu}}(-\lambda)^{i-1}=0,\\
+\ov{\binom{k-2}{p}}\ov{\sum_{\nu\in\F_p}c^n_{k-2,\mu+p^{n-2}[\lambda]+p^{n-1}[\nu]}[\nu]^{k-2-p}}=0;
 \end{gather*}
 since $[\nu]^{k-3}=[\nu]^{k-2-p}$ $\forall\nu\in\F_p$ because $k>p+2$, and since
 $\binom{k-2}{p}\in\Z_p^\times$, we indeed have
 \[
-\sum_{i=1}^{k-2}\ov{ipc^{n-2}_{i,\mu}}(-\lambda)^{i-1}=0.
+\sum_{i=1}^{k-2}i\ov{pc^{n-2}_{i,\mu}}(-\lambda)^{i-1}=0.
 \]
 We then modify $f$ as before.
 \end{proof}
@@ -1724,13 +1724,13 @@ and denote by $\ov{T^+(f)}$ and $\ov{T^-(f)}$ the images of $T^+(f)$ and $T^-(f)
 in $\indG\sigma_p$. A computation gives (Corollary~\ref{cor:2.5})
 \begin{align*}
 \ov{T^+(f)}&=\sum_{\mu\in I_1}\sum_{\lambda\in\F_p}[g^0_{2,\mu+p[\lambda]},x^{p-1}y],\\
-\ov{T^-(f)}&=\sum_{j=0}^p\bigg(\binom{p}{j}\sum_{\lambda\in\F_p}\ov{(-p^{-1})[\lambda]^{p-j}}\bigg)[\Id,x^{p-j}y^j]\\
+\ov{T^-(f)}&=\sum_{j=0}^p\bigg(\ov{\binom{p}{j}\sum_{\lambda\in\F_p}(-p^{-1})[\lambda]^{p-j}}\bigg)[\Id,x^{p-j}y^j]\\
 &=[\Id,x^{p-1}y-y^p],
 \end{align*}
 so the image of $T(f)-a_pf$ in $(\indG\sigma_{p-2})\otimes\omega\circ\det$ is
 \[
-\sum_{\mu\in I_2}[g^0_{2,\mu},x^{p-2}]-\ov{\frac{a_p}{p}}\sum_{\mu\in I_1}[g^0_{1,\mu},x^{p-2}]+[\Id,x^{p-2}]
-=\Big(T^2-\ov{\frac{a_p}{p}}T+1\Big)([\Id,x^{p-2}]).
+\sum_{\mu\in I_2}[g^0_{2,\mu},x^{p-2}]-\frac{\ov{a_p}}{p}\sum_{\mu\in I_1}[g^0_{1,\mu},x^{p-2}]+[\Id,x^{p-2}]
+=\Big(T^2-\frac{\ov{a_p}}{p}T+1\Big)([\Id,x^{p-2}]).
 \]
 For $\val(a_p)\geqslant1$, $\Tk_{p+2,a_p}\otimes_{\Zpb}\Fpb$ is therefore a
 non-zero quotient of
@@ -1774,7 +1774,7 @@ T(f)\mapsto\frac{1}{k-1}[g^0_{1,0},(-1)^{2p-k}y^{2p-k}]\in\indG\sigma_{2p-k},
 \]
 and the same computation as in \S\,\ref{sss:5.3.1} gives
 \[
--a_pf\mapsto-\ov{\frac{a_p}{p}}T([g^0_{1,0},(-1)^{2p-k}y^{2p-k}])\in\indG\sigma_{2p-k}.
+-a_pf\mapsto-\frac{\ov{a_p}}{p}T([g^0_{1,0},(-1)^{2p-k}y^{2p-k}])\in\indG\sigma_{2p-k}.
 \]
 Hence the image of $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ in
 $(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det$ is a quotient of
@@ -1816,7 +1816,7 @@ T(f)\mapsto\frac{1}{k-1}T([\Id,x^{k-3-p}])\in\indG\sigma_{k-p-3},
 \]
 and the same computation as in \S\,\ref{sss:5.3.1} gives
 \[
--a_pf\mapsto-\ov{\frac{a_p}{p}}[\Id,x^{k-3-p}]\in\indG\sigma_{k-3-p}.
+-a_pf\mapsto-\frac{\ov{a_p}}{p}[\Id,x^{k-3-p}]\in\indG\sigma_{k-3-p}.
 \]
 Hence $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ contains a quotient of
 $(\indG\sigma_{k-3-p}/(T-\lambda))\otimes(\omega\circ\det)$, with $\lambda$ as
@@ -1841,8 +1841,8 @@ $j\in\{1,\dots,k-2-p\}$; the sum of the coordinates of $x^{k-2-j}y^j$ and
 $x^{k-1-p-j}y^{p-1+j}$ must be zero by \ref{lem:5.3}. This implies (with
 $\ov{pf^1_0}=\ov{pf^0_1}=0$)
 \[
-\ov{\binom{k-2}{j}+\binom{k-2}{p-1+j}}\sum_{\nu\in\F_p}\ov{c^1_{k-2,[\nu]}[\nu]^{k-2-j}}
-=\ov{\binom{k-1-p}{j}}\sum_{\nu\in\F_p}\ov{c^1_{k-2,[\nu]}[\nu]^{k-2-j}}=0
+\ov{\binom{k-2}{j}+\binom{k-2}{p-1+j}}\,\ov{\sum_{\nu\in\F_p}c^1_{k-2,[\nu]}[\nu]^{k-2-j}}
+=\ov{\binom{k-1-p}{j}}\,\ov{\sum_{\nu\in\F_p}c^1_{k-2,[\nu]}[\nu]^{k-2-j}}=0
 \]
 for $1\leqslant j\leqslant k-2-p$, from which we deduce the vanishing of the
 remaining coordinates. The hypotheses finally imply $\ov{(T-a_p)(f)}=0$, which is
@@ -1917,8 +1917,8 @@ Conjecture~\ref{conj:6.1} is therefore true if $k\leqslant p$ or if $a_p=0$.
 
 \begin{corollary}\label{cor:6.3}
 Conjecture~\ref{conj:3.9} is true if $k\leqslant p$, or if $k\leqslant2p$ and
-$a_p=0$ (with $p\neq2$ if $k=4$).\tr{The original reads `$p\neq2$ si $k\neq4$',
-an evident misprint.}
+$a_p=0$ (with $p\neq2$ if $k\neq4$).\tr{Sic; `$p\neq2$ if $k=4$' is evidently
+meant.}
 \end{corollary}
 
 \begin{remark}\label{rem:6.4}
