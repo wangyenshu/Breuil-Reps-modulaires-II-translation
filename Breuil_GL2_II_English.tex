@@ -1,0 +1,2156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage{enumitem}
+\setlist[enumerate]{font=\upshape}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+% ---------- theorem environments (one counter per section, as in the original)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- notation
+\newcommand{\Q}{\boldsymbol{Q}}
+\newcommand{\Z}{\boldsymbol{Z}}
+\newcommand{\F}{\boldsymbol{F}}
+\newcommand{\Qpb}{\bar{\Q}_p}
+\newcommand{\Zpb}{\bar{\Z}_p}
+\newcommand{\Fpb}{\bar{\F}_p}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Galp}{\Gal(\Qpb/\Q_p)}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\uSym}{\underline{\mathrm{Sym}}}
+\newcommand{\ind}{\mathrm{ind}}
+\DeclareMathOperator{\indop}{ind}
+\newcommand{\indG}{\indop_{KZ}^{G}}
+\newcommand{\val}{\mathrm{val}}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\sss}{\mathrm{ss}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cris}{\mathrm{cris}}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\Image}{Image}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\Pk}{\varPi}
+\newcommand{\Tk}{\varTheta}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\tr}[1]{\footnote{\textit{Translator's note:} #1}}
+
+\title{On some modular and $p$-adic representations of $\GL_2(\Q_p)$.~II\\[4pt]
+\large (English translation of \emph{Sur quelques repr\'esentations modulaires
+et $p$-adiques de $\GL_2(\Q_p)$.~II})}
+\author{Christophe Breuil\\[2pt]
+\small CNRS et IHES, le Bois-Marie, 35, route de Chartres,
+91440 Bures-sur-Yvette (\texttt{breuil@ihes.fr})}
+\date{\small Journal of the Inst.\ of Math.\ Jussieu (2003) \textbf{2}(1), 23--58,
+DOI:10.1017/S1474748003000021\\
+(Received 26 November 2001; accepted 2 February 2002)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We conjecture that the reduction modulo $p$ of the $2$-dimensional irreducible
+crystalline representations over $\Qpb$ of $\Galp$ can be predicted by the
+reduction modulo $p$ of locally algebraic $p$-adic representations of
+$\GL_2(\Q_p)$. We make explicit some computations of such reductions which
+confirm this conjecture. This suggests a non-trivial arithmetic link between
+the two types of representations.
+
+\medskip\noindent
+\textit{Keywords:} crystalline representation; locally algebraic representation;
+reduction modulo $p$.
+
+\smallskip\noindent
+\textit{AMS 2000 Mathematics subject classification:} Primary 11F33; 11F70; 11F80; 11F85
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+
+A natural question, raised for instance in [\textbf{3}] but also raised
+independently by several mathematicians, is whether there exists a continuous
+$p$-adic analogue of the classical local Langlands correspondence for $\GL_n$
+over an archimedean field.\tr{The original reads \emph{archim\'edien};
+\emph{non-archimedean} is presumably meant.} If $F$ is, say, a finite
+extension of $\Q_p$, can one relate in a `natural' way (i.e.\ arithmetic or
+geometric) all, or some, of the \emph{continuous} $n$-dimensional $p$-adic
+representations of the Weil group of $F$ with all, or some, of the
+\emph{continuous} $p$-adic representations of $\GL_n(F)$?
+
+In this article, which is almost entirely computational for lack of a theory
+for the time being (to my knowledge), we explore, from the above point of view,
+the particular case where $F=\Q_p$, $n=2$ and where the Galois representations
+considered are the irreducible $2$-dimensional crystalline representations over
+$\Qpb$ of $\Galp$. The raw results of the computations and the extrapolations
+one can draw from them clearly point towards such a correspondence, at least in
+the case considered, and seemed to me interesting enough to justify a
+publication on their own.
+
+Let $k\geqslant 2$ be an integer, $a_p$ an element of $\Zpb$ of strictly
+positive valuation and $\chi:\Galp\to\Zpb^\times$ the product of an unramified
+character by an integral power of the cyclotomic character. We begin by
+recalling the construction [\textbf{5}], from these data, of the crystalline
+representations mentioned above (we denote them $V_{k,a_p,\chi}$). Then we
+define, with the same data, natural $p$-adic representations $\Pk_{k,a_p,\chi}$
+of $\GL_2(\Q_p)$. These representations are simply the tensor product of the
+algebraic representation $\Sym^{k-2}\Qpb^2$ with an unramified parabolic
+induction which, most of the time, is associated via the classical (`Hecke')
+local correspondence for $\GL_2(\Q_p)$ to the Weil representation arising from
+$V_{k,a_p,\chi}$ by Fontaine's process (see e.g.\ [\textbf{3}]).
+
+In view of our problem, the question is whether $\Pk_{k,a_p,\chi}$ is the
+`right' representation associated with $V_{k,a_p,\chi}$, or at any rate whether
+it is a good approximation of it. Several approaches are possible to try to
+answer this. This article explores one of them: since the irreducible
+representations of $\GL_2(\Q_p)$ over $\Fpb$ are all known [\textbf{1},\textbf{2}],
+we compare the reduction modulo $p$ of $\Pk_{k,a_p,\chi}$ with the reduction
+modulo $p$ of $V_{k,a_p,\chi}$ (more precisely, we compare the
+semisimplifications modulo the maximal ideal of $\Zpb$). The idea is that if
+the correspondence $\Pk_{k,a_p,\chi}\leftrightarrow V_{k,a_p,\chi}$ truly has an
+arithmetic meaning, it should `pass' to the reduction modulo $p$.
+
+Let us first recall some results of [\textbf{1}] and [\textbf{2}]. Consider the
+following representations of $\GL_2(\Q_p)$ over $\Fpb$ (cf.\ \S\,2.1 for precise
+definitions):
+\[
+\pi(r,\lambda,\eta)=\Big[\Big(\ind_{\GL_2(\Z_p)\Q_p^\times}^{\GL_2(\Q_p)}
+\Sym^r\Fpb^2\Big)\Big/(T-\lambda)\Big]\otimes(\eta\circ\det),
+\]
+where $r\in\{0,\dots,p-1\}$, $\lambda\in\Fpb$ and
+$\eta:\Q_p^\times\to\Fpb^\times$ is a smooth character. In [\textbf{1}] and
+[\textbf{2}] it is proved that the $\pi(r,\lambda,\eta)$ are always irreducible
+except when $(r,\lambda)\in\{(0,\pm1),(p-1,\pm1)\}$, where they have length
+$2$. The irreducible $\pi(r,\lambda,\eta)$ and the subquotients of the reducible
+$\pi(r,\lambda,\eta)$ exhaust the smooth irreducible representations with a
+central character of $\GL_2(\Q_p)$ over $\Fpb$ (cf.\ [\textbf{1}]). Let $\omega$
+be the mod $p$ cyclotomic character (seen as a character of $\Q_p^\times$ via
+class field theory normalized by sending geometric Frobenius elements to
+uniformizers), $\omega_2$ the fundamental character of level $2$ and, for
+$s\in\Z_{\geqslant0}$ with $(s,p+1)=1$, $\ind(\omega_2^s)$ the unique
+irreducible representation of $\GL_2(\Q_p)$\tr{Sic; this should read
+$\Galp$, cf.\ \S\,2.1.1.} over $\Fpb$ with determinant $\omega^s$ whose
+restriction to inertia is $\omega_2^s\oplus\omega_2^{ps}$. In [\textbf{2}], we
+related the representations $\pi(r,\lambda,\eta)$ to the semisimple
+$2$-dimensional representations of $\Galp$ over $\Fpb$ in the following way.
+
+\begin{definition}[cf.\ {[\textbf{2}]}]\label{def:1.1}
+For $r\in\{0,\dots,p-1\}$, $\lambda\in\Fpb$ and $\eta:\Q_p^\times\to\Fpb^\times$
+a smooth character, we define the `correspondence':
+\begin{enumerate}[label=(\roman*)]
+\item if $\lambda=0$:
+\[
+\pi(r,0,\eta)\quad\leftrightarrow\quad(\ind(\omega_2^{r+1}))\otimes\eta;
+\]
+\item if $\lambda\neq0$:
+\[
+\pi(r,\lambda,\eta)^{\sss}\oplus\pi([p-3-r],\lambda^{-1},\omega^{r+1}\eta)^{\sss}
+\quad\leftrightarrow\quad
+\begin{pmatrix}\nr(\lambda^{-1})\omega^{r+1}&0\\0&\nr(\lambda)\end{pmatrix}\otimes\eta,
+\]
+where $\nr(x)$ is the unramified character sending the arithmetic Frobenius to
+$x$, `ss' means `semisimplification' and $[p-3-r]$ is the unique integer in
+$\{0,\dots,p-2\}$ congruent to $p-3-r$ modulo $p-1$.
+\end{enumerate}
+\end{definition}
+
+Let us return to the content of this article. Up to twisting, we may reduce to
+$\chi=1$, and we write $V_{k,a_p}=V_{k,a_p,1}$ and $\Pk_{k,a_p}=\Pk_{k,a_p,1}$. By
+reformulating $\Pk_{k,a_p}$ as a compact induction, we define a natural finitely
+generated sub-$\Zpb[\GL_2(\Z_p)]$-module $\Tk_{k,a_p}$ of it which generates it
+over $\Qpb$. We conjecture that $\Tk_{k,a_p}$ is a $\Zpb$-lattice, i.e.\ that it
+contains no $\Qpb$-line. The main conjecture of the article is then that the
+reduction modulo $p$ of $\Tk_{k,a_p}$ corresponds to the reduction modulo $p$ of
+a lattice of $V_{k,a_p}$ (after semisimplification) under the correspondence
+\ref{def:1.1} (recall that `modulo $p$' means modulo the maximal ideal of $\Zpb$).
+In other words (cf.\ Conjecture~\ref{conj:3.9}):
+
+\begin{conjecture}\label{conj:1.2}
+The semisimplification modulo $p$ of $\Pk_{k,a_p}$ is associated with the
+semisimplification modulo $p$ of $V_{k,a_p}$ by the correspondence in
+\ref{def:1.1}.
+\end{conjecture}
+
+Conjecture~\ref{conj:1.2} contains several statements which seem non-trivial:
+the fact that $\Tk_{k,a_p}$ contains no $\Qpb$-line, the fact that its reduction
+has finite length and has one of the particular forms of
+Definition~\ref{def:1.1}, etc.
+
+Let us now turn to the results in the direction of this conjecture, which are
+very partial.
+
+\begin{theorem}\label{thm:1.3}
+Assume $k\leqslant 2p$, and $k\neq4$ if $p=2$. Then $\Tk_{k,a_p}$ is free over
+$\Zpb$ and its reduction modulo $p$ is an $\Fpb[\GL_2(\Z_p)]$-module of finite
+length.\tr{Here, and in the definition of $\Tk_{k,a_p}$ above, the original
+has $\GL_2(\Z_p)$; in view of \S\,3.3, $\GL_2(\Q_p)$ is evidently meant.}
+\end{theorem}
+
+Denote by $\bar\Pk_{k,a_p}$ the semisimplification of the reduction modulo $p$
+of $\Tk_{k,a_p}$.
+
+\begin{theorem}\label{thm:1.4}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Assume $k\leqslant p+1$. Then $\bar\Pk_{k,a_p}=\pi(k-2,0,1)$.
+\item Assume $k=p+2$ and $p\neq2$. Then
+  \begin{enumerate}[label=(\alph*)]
+  \item if $\val(a_p)<1$, $\bar\Pk_{k,a_p}=\pi(p-2,0,\omega)\simeq\pi(1,0,1)$;
+  \item if $\val(a_p)\geqslant1$,
+  $\bar\Pk_{k,a_p}=\pi(p-2,\lambda,\omega)^{\sss}\oplus\pi(p-2,\lambda^{-1},\omega)^{\sss}$
+  where $\lambda^2-\ov{(a_p/p)}\lambda+1=0$.
+  \end{enumerate}
+\item Assume $p+3\leqslant k\leqslant 2p$. Then
+  \begin{enumerate}[label=(\alph*)]
+  \item if $\val(a_p)<1$, $\bar\Pk_{k,a_p}=\pi(2p-k,0,\omega^{k-1-p})\simeq\pi(k-1-p,0,1)$;
+  \item if $\val(a_p)=1$,
+  $\bar\Pk_{k,a_p}=\pi(k-3-p,\lambda,\omega)^{\sss}\oplus\pi(2p-k,\lambda^{-1},\omega^{k-1-p})^{\sss}$
+  where $\lambda=\ov{(k-1)a_p/p}$;
+  \item if $\val(a_p)>1$, $\bar\Pk_{k,a_p}=\pi(k-3-p,0,\omega)$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+For purely technical reasons, I did not manage to treat completely the case
+$p=2$, $k=4$, and I have therefore excluded it from the statements. There is no
+doubt that both theorems remain valid in this case. I restricted myself to
+$k\leqslant 2p$ because of the probable proliferation of cases to be considered
+(depending on $\val(a_p)$) as $k$ grows. A little more courage would surely
+allow one to treat other cases.
+
+Denote by $\bar V_{k,a_p}$ the semisimplification modulo $p$ of $V_{k,a_p}$.
+Combined with Conjecture~\ref{conj:1.2}, Theorem~\ref{thm:1.4} implies the
+following `explicit' conjecture.
+
+\begin{conjecture}\label{conj:1.5}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Assume $k\leqslant p+1$. Then $\bar V_{k,a_p}=\ind(\omega_2^{k-1})$.
+\item Assume $k=p+2$. Then
+  \begin{enumerate}[label=(\alph*)]
+  \item if $\val(a_p)<1$, $\bar V_{p+2,a_p}=\ind(\omega_2^2)$;
+  \item if $\val(a_p)\geqslant1$,
+  \[
+  \bar V_{p+2,a_p}=\begin{pmatrix}\nr(\lambda^{-1})\omega&0\\0&\nr(\lambda)\omega\end{pmatrix}
+  \]
+  where $\lambda^2-\ov{(a_p/p)}\lambda+1=0$ in $\Fpb$.
+  \end{enumerate}
+\item Assume $p+3\leqslant k\leqslant 2p$. Then
+  \begin{enumerate}[label=(\alph*)]
+  \item if $\val(a_p)<1$, $\bar V_{k,a_p}=\ind(\omega_2^{k-p})$;
+  \item if $\val(a_p)=1$,
+  \[
+  \bar V_{k,a_p}=\begin{pmatrix}\nr(\lambda^{-1})\omega^{k-2}&0\\0&\nr(\lambda)\omega\end{pmatrix}
+  \]
+  where $\lambda=\ov{(k-1)a_p/p}\in\Fpb^\times$;
+  \item if $\val(a_p)>1$, $\bar V_{k,a_p}=\ind(\omega_2^{k-1})$.
+  \end{enumerate}
+\end{enumerate}
+\end{conjecture}
+
+On the Galois side, $\bar V_{k,a_p}$ is known only in a few cases: if
+$k\leqslant p$, Fontaine--Laffaille theory gives $\ind(\omega_2^{k-1})$, and if
+$a_p=0$, $V_{k,a_p}$ can be expressed as an induced representation whose
+reduction (by inspection) is $\ind(\omega_2^{k-1})$ if $p+1\nmid k-1$ and
+$\nr(\sqrt{-1}^{\,-1})\omega^{(k-1)/(p+1)}\oplus\nr(\sqrt{-1})\omega^{(k-1)/(p+1)}$
+otherwise. Comparing with Theorem~\ref{thm:1.4}, we deduce the following
+corollary.
+
+\begin{corollary}\label{cor:1.6}
+Conjectures~\ref{conj:1.2} and~\ref{conj:1.5} are true if $k\leqslant p$, or if
+$a_p=0$ and $k\leqslant 2p$ (with $k\neq4$ if $p=2$).
+\end{corollary}
+
+Note that part (i) of Conjecture~\ref{conj:1.5} for $k=p+1$ has been proved when
+$V_{p+1,a_p}$ comes from a modular form of weight $p+1$ and level prime to $p$
+(cf.\ [\textbf{7}]). For $p+1\leqslant k$, Fontaine--Laffaille theory is no
+longer available and the computation of $\bar V_{k,a_p}$, even `by hand',
+\emph{is not known} in general. One is reduced to testing
+Conjecture~\ref{conj:1.5} (hence Conjecture~\ref{conj:1.2}) by computer. Modular
+forms that are non-ordinary at $p$ and of level prime to $p$ provide many
+examples of crystalline representations $V_{k,a_p}$ and, using the theory of
+congruences between modular forms, William Stein and David Savitt were able to
+`verify' by computer the validity of Conjecture~\ref{conj:1.5} in several
+hundred cases. At the end of the article, we give some explicit examples coming
+from their program.
+
+Here is the outline of the article. We begin with some preliminaries in \S\,2.
+In \S\,3, we define the representations $V_{k,a_p}$ (\S\,3.1) and $\Pk_{k,a_p}$
+(\S\,3.2), we state the conjectures on $\Tk_{k,a_p}$ and
+$\Tk_{k,a_p}\otimes\Fpb$, and we show that the case $k\leqslant p+1$ is easy
+(\S\,3.3). In \S\,4, we prove the first part of Theorem~\ref{thm:1.3}, which
+amounts to showing that if $(T-a_p)(f)$ is integral, then $f$ need not be
+integral but at least has bounded denominators (\S\,4.1), which we check `by
+hand' in \S\,4.2 in the cases considered. In \S\,5, we prove the second part of
+Theorem~\ref{thm:1.3} as well as Theorem~\ref{thm:1.4}. We begin by finding an
+obvious representation of $\GL_2(\Q_p)$ over $\Fpb$ of which
+$\Tk_{k,a_p}\otimes\Fpb$ is a quotient (\S\,5.1). It then remains to compute the
+kernel of the surjection onto $\Tk_{k,a_p}\otimes\Fpb$. One finds elements in
+this kernel fairly easily (these are the various elements $f$ considered in
+\S\,5.3). To show that these elements generate exactly the kernel (i.e.\ that
+the kernel is not bigger), we need, when $\Tk_{k,a_p}\otimes\Fpb$ is reducible,
+`descent' lemmas on the Bruhat--Tits tree, which are established in \S\,5.2. The
+complete computation of $\Tk_{k,a_p}\otimes\Fpb$ is then carried out in
+\S\,5.3. We finish in \S\,6 by testing Conjecture~\ref{conj:1.5} as explained
+above.
+
+The author warmly thanks William Stein and David Savitt for quickly providing
+him with many examples confirming the main conjecture of this article, as well
+as for their unfailing availability. He also thanks Alain Genestier for many
+discussions. By way of conclusion, he feels the need to apologize for the rather
+technical proofs in this article (which at least have the advantage of being
+elementary). He hopes for the existence of conceptual and general proofs which
+will one day make the computations of this article completely or partially
+useless.
+
+%======================================================================
+\section{Notation and formulas}
+
+\subsection{Notation}
+
+\subsubsection{}
+We fix an algebraic closure $\Qpb$ of $\Q_p$, with ring of integers $\Zpb$ and
+residue field $\Fpb$. We denote by $\val$ the valuation on $\Qpb$ such that
+$\val(p)=1$, and by $|\cdot|$ the $p$-adic norm $|x|=1/p^{\val(x)}$. We normalize
+the isomorphism of local class field theory by sending uniformizers to
+\emph{geometric} Frobenius elements. We denote by $\varepsilon$ the $p$-adic
+cyclotomic character and by $\omega$ its reduction modulo $p$, both also viewed
+as characters of $\Q_p^\times$. In particular, $\varepsilon(p)=1$
+(cf.\ [\textbf{2}, \S\,4.2]) and
+$\varepsilon|_{\Z_p^\times}:\Z_p^\times\to\Z_p^\times$ is the identity. We denote
+by $\omega_2$ Serre's fundamental character of level $2$. For
+$s\in\Z_{\geqslant0}$, $(s,p+1)=1$, we denote by $\ind(\omega_2^s)$ the unique
+irreducible $2$-dimensional representation of $\Galp$ over $\Fpb$ with
+determinant $\omega^s$ whose restriction to inertia is
+$\omega_2^s\oplus\omega_2^{ps}$. We denote by $\mu_\lambda$ the unramified
+character of $\Q_p^\times$ (respectively, of the Weil group of $\Q_p$) which
+sends $p$ (respectively, the geometric Frobenius elements) to $\lambda$.
+Finally, `modulo $p$' means `modulo the maximal ideal of $\Zpb$'.
+
+\subsubsection{}
+We use the notation of [\textbf{2}]: $G=\GL_2(\Q_p)$, $K=\GL_2(\Z_p)$,
+$Z=\Q_p^\times\hookrightarrow G$, $B$ is the subgroup of $G$ of upper triangular
+matrices,
+\[
+I(1)=\left\{\mat{a}{b}{pc}{d}\in K,\ a\equiv d\equiv1\ (p)\right\},\qquad
+\alpha=\mat{1}{0}{0}{p},\qquad \beta=\mat{0}{1}{p}{0}
+\]
+and, if $\lambda\in\Z_p$,
+\[
+w_\lambda=\mat{0}{1}{1}{-\lambda}.
+\]
+We set $I_0=\{0\}$ and, if $m\in\Z_{>0}$,
+\[
+I_m=\{[\lambda_0]+p[\lambda_1]+\cdots+p^{m-1}[\lambda_{m-1}],\ \lambda_i\in\F_p\}\subset\Z_p,
+\]
+where $[\cdot]$ denotes the multiplicative representative. For
+$m\in\Z_{\geqslant0}$ and $\lambda\in I_m$, we set
+\[
+g^0_{m,\lambda}=\mat{p^m}{\lambda}{0}{1}\quad\text{and}\quad
+g^1_{m,\lambda}=\mat{1}{0}{p\lambda}{p^{m+1}}.
+\]
+We have $\beta g^0_{m,\lambda}=g^1_{m,\lambda}w_0$ and
+\begin{equation}\label{eq:2.1}
+G=\Big(\coprod_{m,\lambda}KZ(g^0_{m,\lambda})^{-1}\Big)\coprod
+\Big(\coprod_{m,\lambda}KZ(g^1_{m,\lambda})^{-1}\Big).
+\end{equation}
+
+\subsubsection{}
+We identify representations with their underlying spaces without comment. Let
+$R$ be a commutative ring and $\sigma$ an $R$-linear representation of $KZ$ on
+an $R$-module. We denote by $\indG\sigma$ the $R$-module of functions $f$ from
+$G$ to $\sigma$ \emph{with compact support modulo $Z$} such that
+$f(\kappa g)=\sigma(\kappa)(f(g))$ ($g\in G$, $\kappa\in KZ$), endowed with the
+left action of $G$: $(g\cdot f)(g')=f(g'g)$. For $g\in G$ and $v\in\sigma$ we
+denote by $[g,v]$ the following element of $\indG\sigma$, with support in
+$KZg^{-1}$:
+\begin{align*}
+[g,v](g')&=\sigma(g'g)(v)&&\text{if } g'\in KZg^{-1},\\
+[g,v](g')&=0&&\text{if } g'\notin KZg^{-1}.
+\end{align*}
+We have $g\cdot[g',v]=[gg',v]$ and $[g\kappa,v]=[g,\sigma(\kappa)(v)]$ if
+$\kappa\in KZ$. By \eqref{eq:2.1}, every element of $\indG\sigma$ can be written
+uniquely as a finite sum
+\[
+\sum_{m,\lambda}[g^0_{m,\lambda},v^m_\lambda]+\sum_{m,\lambda}[g^1_{m,\lambda},w^m_\lambda],
+\]
+where $v^m_\lambda,w^m_\lambda\in\sigma$. For $n\in\Z_{\geqslant0}$, we denote by
+$S_n(R)$ the sub-$R$-module of $\indG\sigma$ consisting of the functions with
+support in
+\[
+\Big(\coprod_{\lambda\in I_n}KZ(g^0_{n,\lambda})^{-1}\Big)\coprod
+\Big(\coprod_{\lambda\in I_n}KZ(g^1_{n,\lambda})^{-1}\Big),
+\]
+that is, such that the $v^m_\lambda$ and $w^m_\lambda$ vanish as soon as $m\neq n$,
+and by $B_n(R)$ the sub-$R$-module sum of the $S_m$ for $m\leqslant n$.
+
+\subsubsection{}\label{sss:2.1.4}
+We now assume that $R$ is a (commutative) $\Z_p$-algebra. For
+$k\in\Z_{\geqslant2}$, we define the representation $\uSym^{k-2}R^2$ of $KZ$ as
+follows: restricted to $K$, it is the representation $\Sym^{k-2}R^2$ where $K$
+acts via its natural action on $R^2$, and we send
+\[
+\mat{p}{0}{0}{p}\in Z
+\]
+to the identity. We identify $\uSym^{k-2}R^2$ with the $R$-module
+$\bigoplus_{i=0}^{k-2}Rx^{k-2-i}y^i$\tr{The original has $x^{r-i}$, an evident
+misprint.} of homogeneous polynomials of degree $k-2$ in $x$ and $y$ with
+coefficients in $R$, the left action of $K$ being given explicitly by
+\[
+\mat{a}{b}{c}{d}x^{k-2-i}y^i=(ax+cy)^{k-2-i}(bx+dy)^i\qquad\forall i.
+\]
+If $v\in\uSym^{k-2}R^2$ and $\kappa\in KZ$, we simply write $\kappa\cdot v$ for
+the action of $\kappa$ on $v$.
+
+\begin{lemma}\label{lem:2.1}
+There exists a unique function $\psi:G\to\End_R(\uSym^{k-2}R^2)$ with support in
+$KZ\alpha^{-1}KZ$ such that
+$\psi(\kappa_1\alpha^{-1}\kappa_2)=\kappa_1\circ\psi(\alpha^{-1})\circ\kappa_2$
+for $\kappa_1,\kappa_2\in KZ$ and such that, in the basis
+$(x^{k-2},x^{k-3}y,\dots,y^{k-2})$,
+\[
+\psi(\alpha^{-1})=
+\begin{pmatrix}
+p^{k-2}&0&\dots&0\\
+0&p^{k-3}&\ddots&\vdots\\
+\vdots&\ddots&\ddots&0\\
+0&\dots&0&1
+\end{pmatrix}.
+\]
+\end{lemma}
+
+\begin{proof}
+Uniqueness is clear. For existence, we may assume $R=\Z_p$ since
+$\psi(\alpha^{-1})\in M_2(\Z_p)$. We must check that, if
+$\kappa_1\alpha^{-1}\kappa_2=\alpha^{-1}$ in $G$, then
+$\psi(\kappa_1\alpha^{-1}\kappa_2)=\psi(\alpha^{-1})$. Since
+$\uSym^{k-2}\Z_p^2\hookrightarrow\uSym^{k-2}\Qpb^2$, we may check this equality
+over $\Qpb$. But
+\[
+\uSym^{k-2}\Qpb^2=(\Sym^{k-2}\Qpb^2)\otimes|\det|^{(k-2)/2}
+\]
+is naturally a representation of $G$ via its natural action on $\Qpb^2$
+(choosing a square root of $p$ in $\Qpb$ if $k$ is odd). Since
+$\kappa_1\circ\alpha^{-1}\circ\kappa_2=\alpha^{-1}$ and since $\alpha^{-1}\in G$
+acts by the matrix $p^{-(k-2)/2}\psi(\alpha^{-1})$, we have
+$\kappa_1\circ(p^{-(k-2)/2}\psi(\alpha^{-1}))\circ\kappa_2=p^{-(k-2)/2}\psi(\alpha^{-1})$,
+whence $\kappa_1\circ\psi(\alpha^{-1})\circ\kappa_2=\psi(\kappa_1\alpha^{-1}\kappa_2)=\psi(\alpha^{-1})$.
+\end{proof}
+
+It is well known that there is a bijection between
+$\End_G(\indG\uSym^{k-2}R^2)$ and the functions
+$\varphi:G\to\End_R(\uSym^{k-2}R^2)$ with compact support modulo the centre such
+that $\varphi(\kappa_1g\kappa_2)=\kappa_1\circ\varphi(g)\circ\kappa_2$ for
+$\kappa_1,\kappa_2\in KZ$ and $g\in G$ (see e.g.\ [\textbf{1}, \S\,2.2]). In
+particular, an operator $T\in\End_G(\indG\uSym^{k-2}R^2)$ is thus associated
+with $\psi$. Explicitly, we have (cf.\ [\textbf{1}]):
+\[
+T([g,v])=\sum_{g'KZ\in G/KZ}[gg',\psi(g'^{-1})(v)].
+\]
+We make this formula explicit in the next subsection.
+
+\begin{remark}\label{rem:2.2}
+If $R$ is a $\Q_p$-algebra, the action of $KZ$ on $\uSym^{k-2}R^2$ extends to an
+action of $G$ and we have
+\[
+\uSym^{k-2}R^2\otimes\indG1\simeq\indG\uSym^{k-2}R^2
+\]
+and
+\[
+\End_G(\indG1)\simeq\End_G(\uSym^{k-2}R^2\otimes\indG1)
+\]
+(see for example the proof of Proposition~\ref{prop:3.3}). The operator
+\[
+T\in\End_G(\indG\uSym^{k-2}R^2)=\End_G(\uSym^{k-2}R^2\otimes\indG1)
+\]
+is nothing but a generator of the Hecke algebra $\End_G(\indG1)$.
+\end{remark}
+
+\subsection{Formulas}
+
+We fix a commutative $\Z_p$-algebra $R$. For $0\leqslant m\leqslant n$, we denote
+by $[\cdot]_m:I_n\to I_m$ the `truncation' maps which send
+$\sum_{i=0}^{n-1}p^i[\lambda_i]$ to $\sum_{i=0}^{m-1}p^i[\lambda_i]$ if
+$m\geqslant1$ and to $0$ if $m=0$. If $\lambda\in I_n$ and $\lambda'\in I_{n'}$,
+then $\lambda+p^n\lambda'\in I_{n+n'}$.
+
+\begin{lemma}[cf.\ {[\textbf{2}]}]\label{lem:2.3}
+Let $n\in\Z_{\geqslant0}$, $\mu\in I_n$ and $v\in\uSym^{k-2}R^2$. We have
+\[
+T([g^0_{n,\mu},v])=T^+([g^0_{n,\mu},v])+T^-([g^0_{n,\mu},v]),
+\]
+where
+\begin{align}
+T^+([g^0_{n,\mu},v])&=\sum_{\lambda\in I_1}
+\big[g^0_{n+1,\mu+p^n\lambda},(w_0\circ\psi(\alpha^{-1})\circ w_\lambda)(v)\big],\label{eq:2.2}\\
+T^-([g^0_{n,\mu},v])&=\big[g^0_{n-1,[\mu]_{n-1}},
+(w_0w_{([\mu]_{n-1}-\mu)/p^{n-1}}\circ\psi(\alpha^{-1}))(v)\big]&&\text{if } n\geqslant1\notag\\
+&=[\alpha,\psi(\alpha^{-1})(v)]&&\text{if } n=0.\label{eq:2.3}
+\end{align}
+\end{lemma}
+
+\begin{lemma}\label{lem:2.4}
+Let $v=\sum_{i=0}^{k-2}c_ix^{k-2-i}y^i\in\uSym^{k-2}R^2$ and $\lambda\in\Z_p$. Then
+\begin{align}
+(w_0\circ\psi(\alpha^{-1})\circ w_\lambda)(v)&=\sum_{j=0}^{k-2}
+\Big(p^j\sum_{i=j}^{k-2}c_i\binom{i}{j}(-\lambda)^{i-j}\Big)x^{k-2-j}y^j,\label{eq:2.4}\\
+(w_0w_\lambda\circ\psi(\alpha^{-1}))(v)&=\sum_{j=0}^{k-2}
+\Big(\sum_{i=j}^{k-2}p^{k-2-i}\binom{i}{j}c_i(-\lambda)^{i-j}\Big)x^{k-2-j}y^j,\label{eq:2.5}\\
+\psi(\alpha^{-1})(v)&=\sum_{j=0}^{k-2}p^{k-2-j}c_jx^{k-2-j}y^j.\label{eq:2.6}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Elementary computation.
+\end{proof}
+
+Setting
+\[
+T^+([g^1_{n,\mu},w])=\beta\cdot T^+\Big(\Big[g^0_{n,\mu},\mat{0}{1}{1}{0}\cdot w\Big]\Big)
+\]
+and
+\[
+T^-([g^1_{n,\mu},w])=\beta\cdot T^-\Big(\Big[g^0_{n,\mu},\mat{0}{1}{1}{0}\cdot w\Big]\Big),
+\]
+we have analogous formulas with $g^1_{n,\mu}$ (cf.\ [\textbf{2}]). Note that if
+$p=0$ in $R$, these formulas simplify considerably:
+\begin{align}
+(w_0\circ\psi(\alpha^{-1})\circ w_\lambda)(v)&=\Big(\sum_{i=0}^{k-2}c_i(-\lambda)^i\Big)x^{k-2},\label{eq:2.7}\\
+(w_0w_\lambda\circ\psi(\alpha^{-1}))(v)&=\sum_{j=0}^{k-2}
+\Big(\binom{k-2}{j}c_{k-2}(-\lambda)^{k-2-j}\Big)x^{k-2-j}y^j.\label{eq:2.8}
+\end{align}
+For
+\[
+f=\sum_{m,\lambda}[g^0_{m,\lambda},v^m_\lambda]+\sum_{m,\lambda}[g^1_{m,\lambda},w^m_\lambda],
+\]
+we set
+\[
+T^+(f)=\sum_{m,\lambda}T^+([g^0_{m,\lambda},v^m_\lambda])+\sum_{m,\lambda}T^+([g^1_{m,\lambda},w^m_\lambda]),
+\]
+and similarly with $T^-$. From Lemmas~\ref{lem:2.3} and~\ref{lem:2.4}, we deduce
+the following corollary.
+
+\begin{corollary}\label{cor:2.5}
+Let $m\in\Z_{>0}$, $a_p\in R$ and, for all $\mu\in I_m$ (respectively,
+$\mu\in I_{m-1}$, respectively, $\mu\in I_{m+1}$), let
+\begin{multline*}
+v^m_\mu=\sum_{i=0}^{k-2}c^m_{i,\mu}x^{k-2-i}y^i\quad
+\Big(\text{respectively, } v^{m-1}_\mu=\sum_{i=0}^{k-2}c^{m-1}_{i,\mu}x^{k-2-i}y^i,\\
+\text{respectively, } v^{m+1}_\mu=\sum_{i=0}^{k-2}c^{m+1}_{i,\mu}x^{k-2-i}y^i\Big)
+\end{multline*}
+be elements of $\uSym^{k-2}R^2$. Set
+\begin{align*}
+f_m&=\sum_{\mu\in I_m}[g^0_{m,\mu},v^m_\mu],\\
+f_{m-1}&=\sum_{\mu\in I_{m-1}}[g^0_{m-1,\mu},v^{m-1}_\mu],\\
+f_{m+1}&=\sum_{\mu\in I_{m+1}}[g^0_{m+1,\mu},v^{m+1}_\mu].
+\end{align*}
+Then
+\[
+T^-(f_{m+1})+T^+(f_{m-1})-a_pf_m=\sum_{\mu\in I_m}
+\Big[g^0_{m,\mu},\sum_{j=0}^{k-2}C^m_{j,\mu}x^{k-2-j}y^j\Big],
+\]
+where
+\begin{multline*}
+C^m_{j,\mu}=\sum_{i=j}^{k-2}p^{k-2-i}\binom{i}{j}\sum_{\lambda\in\F_p}
+c^{m+1}_{i,\mu+p^m[\lambda]}[\lambda]^{i-j}\\
++p^j\sum_{i=j}^{k-2}c^{m-1}_{i,[\mu]_{m-1}}\binom{i}{j}
+\Big(\frac{[\mu]_{m-1}-\mu}{p^{m-1}}\Big)^{i-j}-a_pc^m_{j,\mu}.
+\end{multline*}
+\end{corollary}
+
+%======================================================================
+\section{Definitions and conjectures}
+
+\subsection{Definition of the representations \texorpdfstring{$V_{k,a_p,\chi}$}{V(k,ap,chi)}}
+
+Let $k\in\Z_{\geqslant2}$ and let $a_p$ be an element of the maximal ideal of
+$\Zpb$. To these data we associate the following \emph{weakly admissible
+filtered module} $D_{k,a_p}$: $D_{k,a_p}$ is a $2$-dimensional $\Qpb$-vector space
+with basis $(e_1,e_2)$, endowed with a $\Qpb$-linear automorphism
+$\varphi:D\to D$ such that
+\begin{align*}
+\varphi(e_1)&=p^{k-1}e_2,\\
+\varphi(e_2)&=-e_1+a_pe_2,
+\end{align*}
+and with a decreasing filtration by sub-$\Qpb$-vector spaces
+$(\Fil^iD)_{i\in\Z}$ such that
+\begin{align*}
+\Fil^iD&=D&&\text{if } i\leqslant0,\\
+\Fil^iD&=\Qpb e_1&&\text{if } 1\leqslant i\leqslant k-1,\\
+\Fil^iD&=0&&\text{if } i\geqslant k.
+\end{align*}
+We then define
+\[
+V_{k,a_p}=\Hom_{\varphi,\Fil^\cdot}(D_{k,a_p},B_\cris),
+\]
+which is the space of $\Q_p$-linear maps from $D_{k,a_p}$ to the period ring
+$B_\cris$ which commute with $\varphi$ and preserve the filtration (recall that
+$B_\cris$ is endowed with a $\varphi$ and with a decreasing filtration
+$(\Fil^iB_\cris)_{i\in\Z}$). It is naturally a $\Qpb$-vector space by setting
+$(\lambda\cdot f)(x)=f(\lambda x)$ for $\lambda\in\Qpb$, $f\in V_{k,a_p}$ and
+$x\in D_{k,a_p}$. We define a continuous $\Qpb$-linear action of $\Galp$ on
+$V_{k,a_p}$ by setting $(\gamma\cdot f)(x)=\gamma\cdot f(x)$ for
+$\gamma\in\Galp$, $f\in V_{k,a_p}$ and $x\in D_{k,a_p}$ (recall that $B_\cris$ is
+endowed with a continuous action of $\Galp$ which commutes with the other
+structures). An easy corollary of the main result of [\textbf{5}] is the
+following proposition.
+
+\begin{proposition}\label{prop:3.1}
+Let $k\in\Z_{\geqslant2}$, $a_p\in\Zpb$ with $\val(a_p)>0$, and let
+$\chi:\Galp\to\Zpb^\times$ be a crystalline character, that is, the product of an
+unramified character by an integral power of the cyclotomic character. Then the
+representations $V_{k,a_p,\chi}=V_{k,a_p}\otimes\chi$ exhaust the irreducible
+$2$-dimensional crystalline representations of $\Galp$ over $\Qpb$, and the only
+isomorphisms between them are $V_{k,a_p,\chi\mu_{-1}}\simeq V_{k,-a_p,\chi}$.
+\end{proposition}
+
+\begin{proof}
+By [\textbf{5}], the $V_{k,a_p,\chi}$ are indeed irreducible $2$-dimensional and
+crystalline. Every irreducible $2$-dimensional crystalline representation of
+$\Galp$ is the twist by a unique power of $\varepsilon$ of a crystalline
+representation with Hodge--Tate weights $(0,k-1)$, with $k\in\Z_{\geqslant2}$. If
+$\chi$ is unramified, then $V_{k,a_p,\chi}$ has Hodge--Tate weights $(0,k-1)$ and
+its associated filtered module $D_{k,a_p,\chi}=\Qpb e_1\oplus\Qpb e_2$ has the
+same filtration as $D_{k,a_p}$, but with Frobenius
+$\varphi(e_1)=p^{k-1}\chi(p^{-1})^2e_2$, $\varphi(e_2)=-e_1+a_p\chi(p^{-1})e_2$. By
+[\textbf{3}, \S\,3.1], one sees that one thus obtains all the irreducible
+$2$-dimensional crystalline representations with Hodge--Tate weights $(0,k-1)$,
+hence, after twisting, all the representations sought. If
+$V_{k,a_p,\chi}\simeq V_{k',a'_p,\chi'}$, their Hodge--Tate weights are the same,
+which implies $k=k'$ and $\chi'\chi^{-1}$ unramified. Up to twisting, we are
+reduced to $\chi$, $\chi'$ unramified, and we then have
+$D_{k,a_p,\chi}\simeq D_{k,a'_p,\chi'}$. By [\textbf{3}, \S\,3.1], this implies
+$\chi(p^{-1})^2=\chi'(p^{-1})^2$ and $a_p\chi(p^{-1})=a'_p\chi'(p^{-1})$, whence the
+result.
+\end{proof}
+
+Note that the determinant of $V_{k,a_p,\chi}$ is $\varepsilon^{k-1}\chi^2$. One
+may ask whether there is a way of describing the representations $V_{k,a_p}$
+\emph{directly}, without going through filtered modules. I do not know the
+answer to this question except when $a_p=0$.
+
+\begin{proposition}\label{prop:3.2}
+Let $\Q_{p^2}$ be the unramified quadratic extension of $\Q_p$ in $\Qpb$,
+$\Z_{p^2}$ its ring of integers, $\varepsilon_2:\Gal(\Qpb/\Q_{p^2})\to\Qpb^\times$
+one of the two continuous characters such that, via the injection
+$\Q_{p^2}^\times\hookrightarrow\Gal(\Qpb/\Q_{p^2})^{\mathrm{ab}}$,
+$\varepsilon_2|_{\Z_{p^2}^\times}$ is one of the two natural embeddings
+$\Z_{p^2}^\times\hookrightarrow\Qpb^\times$ and $\varepsilon_2(p)=1$, and let
+$\sqrt{-1}$ be any square root of $-1$ in $\Qpb$. Then for all $k\geqslant2$,
+\[
+V_{k,0}\simeq\Big(\ind_{\Gal(\Qpb/\Q_{p^2})}^{\Gal(\Qpb/\Q_p)}\varepsilon_2^{k-1}\Big)\otimes\mu_{\sqrt{-1}}.
+\]
+\end{proposition}
+
+\begin{proof}
+It is clear that the induced representation is irreducible, does not depend on
+the choices, and that its determinant, by the formula for the determinant of an
+induced representation, is exactly $\varepsilon^{k-1}$. Since it is isomorphic
+to its twist by $\mu_{-1}$, if it is crystalline it is necessarily of the form
+$V_{k',0}\otimes\varepsilon^i$ by Proposition~\ref{prop:3.1}, where
+$k'\in\Z_{\geqslant2}$ and $2i=k-1-k'$. Since a representation is crystalline if
+and only if its restriction to inertia is, it suffices to show that
+$\varepsilon_2^{k-1}:\Gal(\Qpb/\Q_{p^2})\to\Q_{p^2}^\times\hookrightarrow\GL_2(\Q_p)$
+is a crystalline representation with Hodge--Tate weights $(0,k-1)$ (the
+Hodge--Tate weights of the induced representation will then also be $(0,k-1)$).
+By taking tensor products, it suffices to show that $\varepsilon_2$ is
+crystalline with Hodge--Tate weights $(0,1)$. This follows from [\textbf{4},
+Th\'eor\`eme~I.2.1], where it is shown in particular that $\varepsilon_2$ is, up
+to isogeny, the Tate module of a Lubin--Tate formal group over $\Z_{p^2}$, hence
+of a $p$-divisible group over $\Spec(\Z_{p^2})$.
+\end{proof}
+
+Finally, to $V_{k,a_p}$ we associate the unramified representation of the Weil
+group which sends the arithmetic Frobenius to the semisimplification of
+$\varphi$, i.e.\ to the matrix
+\[
+\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix},
+\]
+where $\lambda_1\lambda_2=p^{k-1}$ and $\lambda_1+\lambda_2=a_p$.
+
+\subsection{Definition of the representations \texorpdfstring{$\varPi_{k,a_p,\chi}$}{Pi(k,ap,chi)}}
+
+We keep the notation of the previous subsection. To associate a $p$-adic
+representation of $G$ with $V_{k,a_p,\chi}$, a first idea is to tensor the
+representation $\Sym^{k-2}\Qpb^2\otimes(\chi\circ\det)$ with the parabolic
+induction corresponding to the above unramified representation of the Weil group
+under the `Hecke' correspondence (in the sense of [\textbf{6}]). A second idea
+is to build a $p$-adic representation involving $k$ and on which $a_p$ is the
+`eigenvalue of $T_p$'. For example,
+\begin{equation}\label{eq:3.1}
+\Pk_{k,a_p,\chi}=\frac{\indG\uSym^{k-2}\Qpb^2}{(T-a_p)(\indG\uSym^{k-2}\Qpb^2)}\otimes(\chi\circ\det),
+\end{equation}
+where $T$ is the operator constructed in \S\,\ref{sss:2.1.4} (note in passing
+that $T-a_p$ is injective on $\indG\uSym^{k-2}\Qpb^2$). These two ideas
+essentially coincide.
+
+\begin{proposition}\label{prop:3.3}
+Let $k\in\Z_{\geqslant2}$, $a_p\in\Zpb$ with $\val(a_p)>0$, and let
+$\chi:\Galp\to\Zpb^\times$ be a crystalline character (cf.\
+Proposition~\ref{prop:3.1}), viewed as a character of
+$\Q_p^\times\subset\Galp^{\mathrm{ab}}$.
+\begin{enumerate}[label=(\roman*)]
+\item If $a_p\notin\{\pm(p^{k/2}+p^{k/2-1})\}$, then $\Pk_{k,a_p,\chi}$ is
+(algebraically) irreducible and
+\[
+\Pk_{k,a_p,\chi}\simeq\Sym^{k-2}\Qpb^2\otimes[\ind_B^G(\mu_{\lambda_1^{-1}}\otimes\mu_{p\lambda_2^{-1}})]\otimes(\chi\circ\det),
+\]
+where $\lambda_1\lambda_2=p^{k-1}$, $\lambda_1+\lambda_2=a_p$, and where the
+parabolic induction is the classical smooth induction.
+\item If $a_p\in\{\pm(p^{k/2}+p^{k/2-1})\}$, there is an exact sequence
+\[
+0\to\Sym^{k-2}\Qpb^2\otimes\St\otimes(\chi\mu_\delta\circ\det)\to\Pk_{k,a_p,\chi}
+\to\Sym^{k-2}\Qpb^2\otimes(\chi\mu_\delta\circ\det)\to0,
+\]
+where $\delta=(p+1)/a_p$ and $\St$ is the usual Steinberg representation of $G$
+(over $\Qpb$).
+\item The only intertwinings between the representations $\Pk_{k,a_p,\chi}$ are
+$\Pk_{k,a_p,\chi\mu_{-1}}\simeq\Pk_{k,-a_p,\chi}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\lambda\in\Qpb^\times$, $a=\lambda+p\lambda^{-1}$ and
+$\chi_a:\Qpb[T]\to\Qpb$ the morphism of $\Qpb$-algebras sending $T$ to $a$. Note
+that
+\[
+\indG1\otimes_{\Qpb[T],\chi_a}\Qpb\simeq\frac{\indG1}{(T-a)(\indG1)},
+\]
+where $T$ is the operator of \S\,\ref{sss:2.1.4} with $k=2$. It is well known
+(see e.g.\ [\textbf{12}] or [\textbf{10}]) that, if $a\notin\{\pm(p+1)\}$, we
+have
+\[
+\frac{\indG1}{(T-a)(\indG1)}\xrightarrow{\ \sim\ }\ind_B^G(\mu_{\lambda^{-1}}\otimes\mu_\lambda)
+\]
+and that, if $a\in\{\pm(p+1)\}$, there is an exact sequence
+\[
+0\to\St\otimes(\mu_\varepsilon\circ\det)\to\frac{\indG1}{(T-a)(\indG1)}\to\mu_\varepsilon\circ\det\to0,
+\]
+where $\varepsilon=(p+1)/a=\pm1$. Moreover, choosing a square root of $p$ in
+$\Qpb$ if $k$ is odd, we have a $G$-equivariant isomorphism
+\begin{align*}
+\uSym^{k-2}\Qpb^2\otimes\indG1&\xrightarrow{\ \sim\ }\indG\uSym^{k-2}\Qpb^2,\\
+v\otimes f&\longmapsto(g\mapsto f(g)(g\cdot v))
+\end{align*}
+which intertwines the operators $\Id\otimes p^{k/2-1}T$ on the left and $T$ on
+the right. We deduce
+\[
+\Pk_{k,a_p,\chi}\simeq\uSym^{k-2}\Qpb^2\otimes\frac{\indG1}{(T-p^{-k/2+1}a_p)}\otimes(\chi\circ\det).
+\]
+Since $\lambda_2=p^{k-1}\lambda_1^{-1}$, we have
+$p^{-k/2+1}a_p=p^{-k/2+1}\lambda_1+p(p^{-k/2+1}\lambda_1)^{-1}$. In case (i), we
+deduce from the above
+\[
+\frac{\indG1}{(T-p^{-k/2+1}a_p)}\simeq
+\ind_B^G(\mu_{p^{k/2-1}\lambda_1^{-1}}\otimes\mu_{p^{-k/2+1}\lambda_1})
+=\ind_B^G(\mu_{p^{k/2-1}\lambda_1^{-1}}\otimes\mu_{p^{k/2}\lambda_2^{-1}}),
+\]
+whence the isomorphism of (i), taking into account the character
+$|\det|^{k/2-1}$. Case (ii) is obtained in the same way. For the
+irreducibility in (i) and of the constituents in (ii), see [\textbf{11},
+Proposition~3.4]. For (iii), consider a $G$-equivariant isomorphism
+$\iota:\Pk_{k,a_p,\chi}\xrightarrow{\sim}\Pk_{k',a'_p,\chi'}$. We may assume both
+representations irreducible, otherwise the result is easy, and we define
+$(\lambda_1,\lambda_2)$, $(\lambda'_1,\lambda'_2)$ as in (i). Let
+$v\in\ind_B^G(\mu_{\lambda_1^{-1}}\otimes\mu_{p\lambda_2^{-1}})$ be invariant
+under $K$; then $\iota(\Sym^{k-2}\Qpb^2\otimes\Qpb v\otimes(\chi\circ\det))$ is an
+irreducible subrepresentation of $K$ in $\Pk_{k',a'_p,\chi'}$, necessarily of
+the form $\Sym^{k'-2}\Qpb^2\otimes\sigma'\otimes(\chi'\circ\det)$ with
+$\sigma'\subset\ind_B^G(\mu_{\lambda_1'^{-1}}\otimes\mu_{p\lambda_2'^{-1}})$ an
+irreducible smooth representation of $K$. Restricting to an open subgroup of
+$K$, we may assume that $\sigma'$ is a sum of copies of the trivial
+representation. Since $\iota(\Sym^{k-2}\Qpb^2\otimes\Qpb v\otimes(\chi\circ\det))$
+restricted to this subgroup remains irreducible, $\sigma'$ must be
+$1$-dimensional, whence $k=k'$. The action of the central character then implies
+$\chi^2=\chi'^2$, whence $\chi=\chi'$ or $\chi=\chi'\mu_{-1}$. Changing
+$\lambda'_i$ into $-\lambda'_i$ ($i=1,2$), i.e.\ $a'_p$ into $-a'_p$, if
+necessary, we are reduced to $\chi=\chi'$ and we may forget these characters.
+Using the fact that the only line of $\Sym^{k-2}\Qpb^2$ stabilized by an open
+subgroup of $B$ is $\Qpb x^{k-2}$, we easily obtain
+\[
+\iota(\Qpb x^{k-2}\otimes\ind_B^G(\mu_{\lambda_1^{-1}}\otimes\mu_{p\lambda_2^{-1}}))
+\subset\Qpb x^{k-2}\otimes\ind_B^G(\mu_{\lambda_1'^{-1}}\otimes\mu_{p\lambda_2'^{-1}}).
+\]
+Let
+\[
+\iota:\ind_B^G(\mu_{\lambda_1^{-1}}\otimes\mu_{p\lambda_2^{-1}})\to
+\ind_B^G(\mu_{\lambda_1'^{-1}}\otimes\mu_{p\lambda_2'^{-1}})
+\]
+be the unique map such that $\iota(x^{k-2}\otimes v)=x^{k-2}\otimes\iota(v)$. For
+$v\in\ind_B^G(\mu_{\lambda_1^{-1}}\otimes\mu_{p\lambda_2^{-1}})$, let
+$U_v\subset K$ be an open subgroup fixing $v$ and $\iota(v)$. For
+$j\in\{0,\dots,k-2\}$, let $u_j\in\Q_p[U_v]$ be such that
+$u_j\cdot x^{k-2}=x^{k-2-j}y^j$. We compute:
+\begin{align*}
+\iota(x^{k-2-j}y^j\otimes v)&=\iota(u_j\cdot x^{k-2}\otimes v)\\
+&=\iota(u_j\cdot(x^{k-2}\otimes v))\\
+&=u_j\cdot\iota(x^{k-2}\otimes v)\\
+&=u_j\cdot(x^{k-2}\otimes\iota(v))\\
+&=u_j\cdot x^{k-2}\otimes\iota(v)\\
+&=x^{k-2-j}y^j\otimes\iota(v).
+\end{align*}
+We deduce, for all $g\in G$,
+\begin{align*}
+g\cdot\iota(x^{k-2}\otimes v)&=g\cdot(x^{k-2}\otimes\iota(v))\\
+&=g\cdot x^{k-2}\otimes g\cdot\iota(v),\\
+g\cdot\iota(x^{k-2}\otimes v)&=\iota(g\cdot(x^{k-2}\otimes v))\\
+&=\iota(g\cdot x^{k-2}\otimes g\cdot v)\\
+&=g\cdot x^{k-2}\otimes\iota(g\cdot v),
+\end{align*}
+whence $g\cdot\iota(v)=\iota(g\cdot v)$, and $\iota$ is an intertwining between
+the two principal series. This implies $\lambda'_i=\lambda_i$ or
+($\lambda'_1=\lambda_2$, $\lambda'_2=\lambda_1$), that is, in both cases
+$a_p=a'_p$.
+\end{proof}
+
+Note that the central character of $\Pk_{k,a_p,\chi}$ is $\varepsilon^{k-2}\chi^2$.
+
+\begin{remark}\label{rem:3.4}
+The reader to whom the twists by a crystalline character $\chi$ in
+Propositions~\ref{prop:3.1} and~\ref{prop:3.3} might seem artificial can be
+reassured as follows. Let $V$ be an irreducible $2$-dimensional crystalline
+representation of $\Galp$ over $\Qpb$ and $D$ its associated filtered module (so
+that $V\simeq\Hom_{\varphi,\Fil^\cdot}(D,B_\cris)$). Then $V$ has as Hodge--Tate
+weights two distinct integers $(k_1,k_2)$ with $k_1<k_2$. Denote by
+$\mathrm{Alg}(V)$ the algebraic representation of $\GL_2(\Q_p)$ with highest
+weight $(k_1,k_2-1)$, and by $\mathrm{Lisse}(V)$ the smooth (\emph{lisse})
+irreducible representation of $\GL_2(\Q_p)$ corresponding, under the Hecke
+correspondence, to the unramified Weil representation sending the arithmetic
+Frobenius to the semisimplification of $\varphi$ (the Frobenius on $D$). Then one
+easily checks that the representation considered in (i) of
+Proposition~\ref{prop:3.3} is $\mathrm{Alg}(V)\otimes\mathrm{Lisse}(V)$.
+\end{remark}
+
+Since the representation $\Sym^{k-2}\Qpb^2$, even up to twisting by a character,
+has no $G$-stable $\Zpb$-lattice, it is not easy to see from the formulations of
+Proposition~\ref{prop:3.3} whether or not $\Pk_{k,a_p,\chi}$ contains a lattice
+(see below for the precise definition). In fact, we do not use this proposition
+in what follows, but only the formulation \eqref{eq:3.1}. When $\chi=1$, we
+write $\Pk_{k,a_p}$ instead of $\Pk_{k,a_p,1}$.
+
+\subsection{Conjectures}
+
+From now on we assume $\chi=1$, and we keep the notation of the previous two
+subsections.
+
+We call a \emph{lattice} of $\Pk_{k,a_p}$ any sub-$\Zpb$-module of $\Pk_{k,a_p}$
+which generates $\Pk_{k,a_p}$ over $\Qpb$, which is stable under $G$ and which
+contains no $\Qpb$-line. This last property is equivalent to being free over
+$\Zpb$. Indeed, replacing $\Zpb$ by the ring of integers $\mathcal{O}_E$ of a
+finite extension $E$ of $\Q_p$ containing $a_p$ and then extending scalars to
+$\Zpb$, we may assume that the coefficient ring is $\mathcal{O}_E$, i.e.\ is
+local, principal and complete. Since $\Pk_{k,a_p}$ is an $E$-vector space of
+countable dimension (because $\indG\uSym^{k-2}E^2$ is), we may then use Property
+C.5 of [\textbf{13}].
+
+For $k\in\Z_{\geqslant2}$ and $a_p\in\Zpb$ of strictly positive valuation, we
+define:
+\[
+\Tk_{k,a_p}=\Image\Big(\indG\uSym^{k-2}\Zpb^2\to\frac{\indG\uSym^{k-2}\Qpb^2}{(T-a_p)}=\Pk_{k,a_p}\Big).
+\]
+It is a finitely generated sub-$\Zpb[G]$-module of $\Pk_{k,a_p}$ which generates
+it over $\Qpb$.
+
+\begin{conjecture}\label{conj:3.5}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item The $\Zpb$-module $\Tk_{k,a_p}$ contains no $\Qpb$-line.
+\item The $\Fpb[G]$-module $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ has finite length.
+\end{enumerate}
+\end{conjecture}
+
+In particular, $\Tk_{k,a_p}$ should therefore always be a lattice of $\Pk_{k,a_p}$.
+
+\begin{theorem}\label{thm:3.6}
+Assume $k\leqslant2p$, and $p\neq2$ if $k=4$. Then Conjecture~\ref{conj:3.5} is
+true.
+\end{theorem}
+
+We will see the proof of this theorem in the rest of the article. Note that, by
+definition, we have a surjection
+\[
+\frac{\indG\uSym^{k-2}\Zpb^2}{(T-a_p)(\indG\uSym^{k-2}\Zpb^2)}\twoheadrightarrow\Tk_{k,a_p},
+\]
+which is \emph{not} an isomorphism in general.
+
+\begin{proposition}\label{prop:3.7}
+We have
+\[
+(T-a_p)(\indG\uSym^{k-2}\Zpb^2)\subset(T-a_p)(\indG\uSym^{k-2}\Qpb^2)\cap\indG\uSym^{k-2}\Zpb^2,
+\]
+this inclusion being an equality if and only if $k\leqslant p+1$.
+\end{proposition}
+
+\begin{proof}
+The inclusion is clear. Let $f\in\indG\uSym^{k-2}\Qpb^2$ be such that
+\[
+T(f)-a_pf\in\indG\uSym^{k-2}\Zpb^2,
+\]
+let $n$ be the smallest integer such that $f\in B_n(\Qpb)$, and write
+$f=\sum_{m=0}^nf_m$ where $f_m\in S_m(\Qpb)$. The hypothesis on $f$ implies
+$T^+(f_n)\in\indG\uSym^{k-2}\Zpb^2$. Let us show that this implies
+$f_n\in\indG\uSym^{k-2}\Zpb^2$. It suffices to show it for $f_n$ of the form
+$[g^0_{n,\mu},v]$ since, by applying $\beta$, one deduces it for $f_n$ of the form
+$[g^1_{n,\mu},w]$, and then for any $f_n$ by linearity, since the supports of
+the $T^+([g^0_{n,\mu},v])$ and of the $T^+([g^1_{n,\mu},w])$ are all disjoint.
+Formula \eqref{eq:2.2} gives
+\[
+T^+([g^0_{n,\mu},v])\in\indG\uSym^{k-2}\Zpb^2\iff(w_0\circ\psi(\alpha^{-1})\circ w_\lambda)(v)\in\uSym^{k-2}\Zpb^2\quad\forall\lambda\in I_1,
+\]
+that is, by formula \eqref{eq:2.4}, writing $v=\sum_{i=0}^{k-2}c_ix^{k-2-i}y^i$:
+\[
+p^j\sum_{i=j}^{k-2}c_i\binom{i}{j}(-[\lambda])^{i-j}\in\Zpb,\quad 0\leqslant j\leqslant k-2,\quad\lambda\in\F_p.
+\]
+For $j=0$, we have in particular
+\[
+\sum_{i=0}^{k-2}c_i(-[\lambda])^i\in\Zpb\quad\forall\lambda\in\F_p,
+\]
+which implies $c_i\in\Zpb$ for all $i\in\{0,\dots,k-2\}$, i.e.\
+$v\in\uSym^{k-2}\Zpb^2$, as soon as $k-2\leqslant p-1$. This shows
+$f_n\in\indG\uSym^{k-2}\Zpb^2$ if $k\leqslant p+1$. Replacing $f$ by $f-f_n$ (for
+$k\leqslant p+1$), we are reduced to step $n-1$, and an immediate induction gives
+$f\in\indG\uSym^{k-2}\Zpb^2$, whence equality in the inclusion when
+$k\leqslant p+1$. Now assume $k>p+1$. For $k=p+2$, we refer to
+Remark~\ref{rem:5.10}. For $k\geqslant p+3$, let
+$v=\delta^{-1}(x^{k-3}y+(-1)^px^{k-2-p}y^p)\in\uSym^{k-2}\Qpb^2$, where $\delta$ is
+whichever of the elements $p$, $a_p$ has the smaller valuation. An easy
+computation (with Lemmas~\ref{lem:2.3} and~\ref{lem:2.4}) shows that
+$T([\Id,v])-a_p[\Id,v]\in\indG\uSym^{k-2}\Zpb^2$, and it is clear that this is not
+the case for $[\Id,v]$ since $\val(\delta^{-1})<0$.
+\end{proof}
+
+When (i) and (ii) of Conjecture~\ref{conj:3.5} hold (that is, conjecturally
+always), we denote by $\bar\Pk_{k,a_p}$ the semisimplification of
+$\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$, which then does not depend on the chosen lattice
+\emph{finitely generated over $\Zpb[G]$} (hence its notation).
+
+\begin{lemma}\label{lem:3.8}
+Assume that $\Tk_{k,a_p}$ is a lattice and that $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$
+is a representation of finite length. Let $\Tk$ be a lattice of $\Pk_{k,a_p}$
+which is finitely generated over $\Zpb[G]$. Then $\Tk\otimes_{\Zpb}\Fpb$ has
+finite length, with semisimplification isomorphic to $\bar\Pk_{k,a_p}$.
+\end{lemma}
+
+\begin{proof}
+The finiteness hypothesis implies that we can always reduce to coefficients
+finite over $\Q_p$ and that $\Tk$ and $\Tk_{k,a_p}$ are commensurable. The proof
+of Brauer--Nesbitt then extends without difficulty: see for example
+[\textbf{13}, \S\,I.9.6].
+\end{proof}
+
+I do not know whether \emph{all} lattices of $\Pk_{k,a_p}$ are automatically
+finitely generated over $\Zpb[G]$. This is true if $\bar\Pk_{k,a_p}$ is
+irreducible. Similarly, we denote by $\bar V_{k,a_p}$ the semisimplification
+modulo $p$ of the representation $V_{k,a_p}$ of \S\,3.1. It is the
+semisimplification of $T\otimes_{\Zpb}\Fpb$, where $T\subset V_{k,a_p}$ is any
+Galois-stable $\Zpb$-lattice.
+
+\begin{conjecture}\label{conj:3.9}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item There exist $r\in\{0,\dots,p-1\}$ and a smooth $\eta:\Q_p^\times\to\Fpb$
+such that either $\bar\Pk_{k,a_p}\simeq\pi(r,0,\eta)$, or
+$\bar\Pk_{k,a_p}\simeq\pi(r,\lambda,\eta)^{\sss}\oplus\pi([p-3-r],\lambda^{-1},\omega^{r+1}\eta)^{\sss}$
+for some $\lambda\in\Fpb^\times$ (with the notation of Definition~\ref{def:1.1}
+in the introduction).
+\item In the first case, we have $\bar V_{k,a_p}\simeq(\ind(\omega_2^{r+1}))\otimes\eta$,
+and in the second, we have
+\[
+\bar V_{k,a_p}\simeq\begin{pmatrix}\omega^{r+1}\mu_\lambda&0\\0&\mu_{\lambda^{-1}}\end{pmatrix}\otimes\eta.
+\]
+\end{enumerate}
+\end{conjecture}
+
+Note that (i) of this conjecture makes (ii) of Conjecture~\ref{conj:3.5} more
+precise.
+
+\begin{theorem}\label{thm:3.10}
+Assume $k\leqslant2p$, and $p\neq2$ if $k=4$. Then (i) of
+Conjecture~\ref{conj:3.9} is true.
+\end{theorem}
+
+The proof occupies \S\,5.3. We will see some special cases and numerical
+examples for (ii) of Conjecture~\ref{conj:3.9} in \S\,6.
+
+%======================================================================
+\section{Existence of lattices}
+
+We prove (i) of Conjecture~\ref{conj:3.5} for $k\leqslant2p$, and $k\neq4$ if
+$p=2$.
+
+\subsection{Preparation}
+
+For $n\in\Z_{\geqslant0}$, recall that $B_n(\Qpb)$ denotes the sub-$\Qpb$-vector
+space of $\indG\uSym^{k-2}\Qpb^2$ consisting of the functions supported in the
+classes $KZ(g^0_{m,\mu})^{-1}$ and $KZ(g^1_{m,\lambda})^{-1}$ for $m\leqslant n$ and
+$\mu,\lambda\in I_m$.
+
+\begin{theorem}\label{thm:4.1}
+Let $k\in\{2,\dots,2p\}$, with $k\neq4$ if $p=2$, let $a_p\in\Zpb$ with
+$\val(a_p)>0$, and let $N\in\Z_{>0}$. There exists a constant $c\in\Z_{\geqslant0}$
+depending only on $N$, $k$ and $a_p$ such that, for all $n\in\Z_{\geqslant0}$ and
+all $f\in\indG\uSym^{k-2}\Qpb^2$,
+\begin{multline*}
+(T-a_p)(f)\in B_N(\Qpb)+p^n\indG\uSym^{k-2}\Zpb^2\\
+\Longrightarrow\quad f\in B_{N-1}(\Qpb)+p^{n-c}\indG\uSym^{k-2}\Zpb^2.
+\end{multline*}
+\end{theorem}
+
+This theorem will be proved in the next subsection. It is still true for
+$\val(a_p)=0$, but we do not treat this case. It is also surely true without any
+restriction on $k$. An easy corollary is the following result.
+
+\begin{corollary}\label{cor:4.2}
+For $k\leqslant2p$, and $k\neq4$ if $p=2$, $\Tk_{k,a_p}$ is a free
+$\Zpb$-module, i.e.\ contains no $\Qpb$-line.
+\end{corollary}
+
+\begin{proof}
+We may replace $\Zpb$ by the ring of integers $\mathcal{O}_E$ of a finite
+extension $E$ of $\Q_p$ in $\Qpb$ containing $a_p$, and it suffices to show that
+$\Tk_{k,a_p}$ contains no $E$-line. This amounts to showing that if
+$f\in\indG\uSym^{k-2}\mathcal{O}_E^2$ is such that there exist
+$f_n\in\indG\uSym^{k-2}E^2$ satisfying
+\[
+f-(T(f_n)-a_pf_n)\in p^n\indG\uSym^{k-2}\mathcal{O}_E^2\quad\forall n\in\Z_{\geqslant0},
+\]
+then $f\in(T-a_p)(\indG\uSym^{k-2}E^2)$. Let $N\in\Z_{\geqslant0}$ be such that
+$f\in B_N(E)$; we thus have
+\[
+(T-a_p)(f_n)\in B_N(E)+p^n\indG\uSym^{k-2}\mathcal{O}_E^2,
+\]
+whence $f_n=g_n+p^{n-c}h_n$ with $g_n\in B_{N-1}(E)$ and
+$h_n\in\indG\uSym^{k-2}\mathcal{O}_E^2$ by Theorem~\ref{thm:4.1} (still valid with
+$\mathcal{O}_E$ instead of $\Zpb$, of course). Thus:
+\[
+f\in(T-a_p)(B_{N-1}(E))+p^{n-c}\indG\uSym^{k-2}\mathcal{O}_E^2\quad\forall n\in\Z_{\geqslant0}.
+\]
+Since $(T-a_p)(B_{N-1}(E))$ is an $E$-vector space which is complete for the
+$p$-adic topology, being finite-dimensional, we deduce
+$f\in(T-a_p)(B_{N-1}(E))$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:4.1}}
+
+\subsubsection{}\label{sss:4.2.1}
+Note that if $k\leqslant p+1$, then Theorem~\ref{thm:4.1} is true and $c=0$
+works. This follows from the fact that if
+\[
+f\in S_m(\Qpb)\subset\indG\uSym^{k-2}\Qpb^2,\quad m\in\Z_{\geqslant0},
+\]
+and if $T^+(f)\in p^n\indG\uSym^{k-2}\Zpb^2$ ($n\in\Z_{\geqslant0}$), then
+$f\in p^n\indG\uSym^{k-2}\Zpb^2$. The proof is the same as that of
+Proposition~\ref{prop:3.7}. In what follows, we assume $p+2\leqslant k\leqslant2p$.
+We have been led to distinguish several cases, which we present from the
+simplest to the most complicated. The author did not manage to find a simple
+proof valid in all cases.
+
+First assume $\val(a_p)\geqslant1$, and let $N$, $n$ and $f$ be as in
+Theorem~\ref{thm:4.1}. We may assume
+\[
+f=\sum_{m=0}^Mf_m\quad\text{where}\quad
+f_m=\sum_{\mu\in I_m}[g^0_{m,\mu},v^m_\mu]+\sum_{\mu\in I_m}[g^1_{m,\mu},w^m_\mu]\in S_{N+m}(\Qpb)
+\]
+and agree that $f_m=0$ if $m>M$. We have the equations
+\[
+T^-(f_{m+1})+T^+(f_{m-1})-a_pf_m\in p^n\indG\uSym^{k-2}\Zpb^2,\quad1\leqslant m\leqslant M+1.
+\]
+Assume $f_{m+1},f_m\in p^{n-1}\indG\uSym^{k-2}\Zpb^2$; we will show that
+then
+\[
+f_{m-1}\in p^{n-1}\indG\uSym^{k-2}\Zpb^2.
+\]
+For all $m$ and all $\mu\in I_m$, write
+\[
+v^m_\mu=\sum_{i=0}^{k-2}c^m_{i,\mu}x^{k-2-i}y^i.
+\]
+With the notation of Corollary~\ref{cor:2.5}, we have $C^m_{j,\mu}\in p^n\Zpb$ for
+all $j\in\{0,\dots,k-2\}$ and all $\mu\in I_m$. If $k=p+2$, the formulas of
+Corollary~\ref{cor:2.5} for $C^m_{0,\mu}$ and $C^m_{1,\mu}$ imply (bearing in mind
+that $a_pf_m\in p^n\indG\uSym^{k-2}\Zpb^2$ since $\val(a_p)\geqslant1$):
+\begin{align*}
+\sum_{i=0}^{k-2}c^{m-1}_{i,[\mu]_{m-1}}(-[\lambda])^i&\in p^{n-1}\Zpb\quad\forall\lambda\in\F_p,\\
+\sum_{i=1}^{k-2}ic^{m-1}_{i,[\mu]_{m-1}}(-[\lambda])^{i-1}&\in p^{n-1}\Zpb\quad\forall\lambda\in\F_p,
+\end{align*}
+which implies $c^{m-1}_{i,[\mu]_{m-1}}\in p^{n-1}\Zpb$ for all $i$. If
+$p+3\leqslant k\leqslant2p$, the formulas for $C^m_{0,\mu}$ and $C^m_{1,\mu}$ imply
+$c^{m-1}_{i,[\mu]_{m-1}}\in p^{n-2}\Zpb$, and the formula for $C^m_{p,\mu}$ then
+gives
+\[
+\sum_{\lambda\in\F_p}c^{m+1}_{k-2,\mu+p^m[\lambda]}[\lambda]^{k-2-p}
+=\sum_{\lambda\in\F_p}c^{m+1}_{k-2,\mu+p^m[\lambda]}[\lambda]^{k-3}\in p^n\Zpb
+\]
+for all $\mu\in I_m$ ($\binom{k-2}{p}\in\Z_p^\times$). Going back to $C^m_{1,\mu}$,
+we therefore in fact have
+\[
+\sum_{i=1}^{k-2}ic^{m-1}_{i,[\mu]_{m-1}}(-[\lambda])^{i-1}\in p^{n-1}\Zpb
+\]
+for all $\lambda\in\F_p$, whence (with $C^m_{0,\mu}$)
+$c^{m-1}_{i,[\mu]_{m-1}}\in p^{n-1}\Zpb$ for all $i$. From this we deduce
+$v^{m-1}_\mu\in p^{n-1}\uSym^{k-2}\Zpb^2$ and, by the same reasoning,
+$w^{m-1}_\mu\in p^{n-1}\uSym^{k-2}\Zpb^2$ for all $\mu\in I_{m-1}$, whence finally
+$f_{m-1}\in p^{n-1}\indG\uSym^{k-2}\Zpb^2$. By induction we therefore have
+$f\in p^{n-1}\indG\uSym^{k-2}\Zpb^2$: $c=1$ works in this case.
+
+\begin{remark}\label{rem:4.3}
+The above proof still works for $p=2$ and $k=p+2$: we therefore in fact have a
+tiny bit more than statements~\ref{thm:4.1} and~\ref{cor:4.2}, since we can add
+the case $p=2$, $k=4$ and $\val(a_p)\geqslant1$.
+\end{remark}
+
+\subsubsection{}\label{sss:4.2.2}
+Now assume $0<\val(a_p)<1$. In this case, the induction is more delicate. First
+assume $p+3\leqslant k\leqslant2p$. With the notation of the previous case,
+consider the induction hypothesis (where we drop the indices in $\mu$)
+\begin{alignat*}{3}
+&c^{m+1}_0,c^{m+1}_{k-2}\in\frac{p^n}{a_p}\Zpb,\quad
+&&c^{m+1}_1+c^{m+1}_p\in\frac{p^n}{a_p}\Zpb,\quad
+&&c^{m+1}_i\in\frac{p^{n-1}}{a_p}\Zpb\quad\forall i,\\
+&c^m_0,c^m_{k-2}\in\frac{p^n}{a_p}\Zpb,
+&&c^m_1+c^m_p\in\frac{p^n}{a_p}\Zpb,
+&&c^m_i\in\frac{p^{n-1}}{a_p}\Zpb\quad\forall i.
+\end{alignat*}
+From this hypothesis we deduce as before (bearing in mind that
+$a_pc^m_0\in p^n\Zpb$ and $a_pc^m_1\in p^{n-1}\Zpb$):
+\begin{align}
+\sum_{i=0}^{k-2}c^{m-1}_{i,[\mu]_{m-1}}(-[\lambda])^i&\in\frac{p^n}{a_p}\Zpb\quad\forall\lambda\in\F_p,\label{eq:4.1}\\
+\sum_{i=1}^{k-2}ic^{m-1}_{i,[\mu]_{m-1}}(-[\lambda])^{i-1}&\in p^{n-2}\Zpb\quad\forall\lambda\in\F_p,\label{eq:4.2}
+\end{align}
+which implies in particular
+\[
+c^{m-1}_0\in\frac{p^n}{a_p}\Zpb,\quad c^{m-1}_1+c^{m-1}_p\in\frac{p^n}{a_p}\Zpb,\quad
+c^{m-1}_{k-1-p}+c^{m-1}_{k-2}\in\frac{p^n}{a_p}\Zpb\quad\text{and}\quad c^{m-1}_i\in p^{n-2}\Zpb
+\]
+for all $i$. From the equation $C^m_{p,\mu}\in p^n\Zpb$, we deduce
+\[
+p^p\sum_{i=p}^{k-2}\binom{i}{p}c^{m-1}_{i,[\mu]_{m-1}}\Big(\frac{[\mu]_{m-1}-\mu}{p^{m-1}}\Big)^{i-p}
+-a_pc^m_{p,\mu}\in\frac{p^n}{a_p}\Zpb\quad\forall\mu\in I_m,
+\]
+whence $a_pc^m_p\in(p^n/a_p)\Zpb$, and therefore $a_pc^m_1\in(p^n/a_p)\Zpb$. With
+the equation $C^m_{1,\mu}\in p^n\Zpb$, we deduce
+\[
+p\sum_{i=1}^{k-2}ic^{m-1}_{i,[\mu]_{m-1}}(-[\lambda])^{i-1}\in\frac{p^n}{a_p}\Zpb\quad\forall\lambda\in\F_p,
+\]
+and then, with \eqref{eq:4.1}, $c^{m-1}_i\in(p^{n-1}/a_p)\Zpb$ $\forall i$. It
+remains to show $c^{m-1}_{k-2}\in(p^n/a_p)\Zpb$. The same reasoning with
+$T^-(f_m)+T^+(f_{m-2})-a_pf_{m-1}\in p^n\indG\uSym^{k-2}\Zpb^2$ (assuming
+$m\geqslant2$) yields
+\[
+c^{m-2}_0\in\frac{p^n}{a_p}\Zpb,\quad c^{m-2}_1+c^{m-2}_p\in\frac{p^n}{a_p}\Zpb,\quad
+c^{m-2}_i\in\frac{p^{n-1}}{a_p}\Zpb\quad\forall i.
+\]
+Since
+\[
+p\,\Big|\binom{k-2}{k-1-p},\qquad p\,\Big|\binom{k-3}{k-1-p}\quad\text{and}\quad
+p^{k-1-p}c^{m-2}_i\in p^n\Zpb\quad\forall i
+\]
+(we use $k>p+2$ here), the equation $C^{m-1}_{k-1-p,[\mu]_{m-1}}\in p^n\Zpb$
+implies $-a_pc^{m-1}_{k-1-p}\in p^n\Zpb$. Hence $c^{m-1}_{k-2}\in(p^n/a_p)\Zpb$,
+since
+\[
+c^{m-1}_{k-1-p}+c^{m-1}_{k-2}\in(p^n/a_p)\Zpb.
+\]
+By induction, and by the same reasoning with the part supported in the classes
+$KZ(g^1_{m,\mu})^{-1}$, we finally obtain
+$f_m\in(p^{n-1}/a_p)\indG\uSym^{k-2}\Zpb^2$ for $m\geqslant0$: $c=1+\val(a_p)$
+works.
+
+\subsubsection{}\label{sss:4.2.3}
+Finally assume $0<\val(a_p)<1$, $k=p+2$ and $p\neq2$. We consider the induction
+hypothesis
+\begin{gather*}
+c^{m+1}_i\in\frac{p^n}{a_p}\Zpb,\ i\notin\{1,p\},\qquad
+c^{m+1}_1+c^{m+1}_p\in\frac{p^n}{a_p}\Zpb,\qquad
+c^{m+1}_i\in\frac{p^{n-1}}{a_p}\Zpb\quad\forall i,\\
+\sum_{\lambda\in\F_p}c^{m+1}_{p,\mu+p^m[\lambda]}\in\frac{p^n}{a_p}\Zpb,\qquad
+\sum_{\lambda\in\F_p}c^{m+1}_{p,\mu+p^m[\lambda]}[\lambda]\in\frac{p^n}{a_p}\Zpb
+\end{gather*}
+(respectively, with $c^m_p$). The beginning of the proof remains valid and gives
+\[
+c^{m-1}_i\in\frac{p^n}{a_p}\Zpb,\ i\notin\{1,p\},\qquad
+c^{m-1}_1+c^{m-1}_p\in\frac{p^n}{a_p}\Zpb,\qquad
+c^{m-1}_i\in\frac{p^{n-1}}{a_p}\Zpb\quad\forall i,
+\]
+and similarly with $c^{m-2}_i$ (if $m\geqslant2$). To get the induction going,
+it suffices to show
+\[
+\sum_{\lambda\in\F_p}c^{m-1}_{1,\mu+p^{m-2}[\lambda]}\in\frac{p^n}{a_p}\Zpb\quad\text{and}\quad
+\sum_{\lambda\in\F_p}c^{m-1}_{1,\mu+p^{m-2}[\lambda]}[\lambda]\in\frac{p^n}{a_p}\Zpb\quad\forall\mu\in I_{m-2}.
+\]
+From $C^m_{1,\mu}\in p^n\Zpb$ $\forall\mu\in I_m$ and $C^{m-1}_{1,\mu}\in p^n\Zpb$
+$\forall\mu\in I_{m-1}$, we deduce, for $p\neq2$:
+\begin{align}
+p\sum_{\lambda\in\F_p}c^{m+1}_{1,\mu+p^m[\lambda]}[\lambda]^{p-1}+pc^{m-1}_{1,[\mu]_{m-1}}-a_pc^m_{1,\mu}&\in p^n\Zpb\quad\forall\mu\in I_m,\label{eq:4.3}\\
+p\sum_{\lambda\in\F_p}c^m_{1,\mu+p^{m-1}[\lambda]}[\lambda]^{p-1}+pc^{m-2}_{1,[\mu]_{m-2}}-a_pc^{m-1}_{1,\mu}&\in p^n\Zpb\quad\forall\mu\in I_{m-1}.\label{eq:4.4}
+\end{align}
+Assume (by induction) that we have $U_{m+1}\in\Zpb^\times$ such that
+\begin{equation}\label{eq:4.5}
+pc^m_{1,[\mu]_m}-a_pU_{m+1}c^{m+1}_{1,\mu}\in p^n\Zpb\quad\forall\mu\in I_{m+1},
+\end{equation}
+with $U_{m+1}$ depending only on $m$ and $a_p$ (this does hold for $m=M$ and
+$m=M-1$). From \eqref{eq:4.5}, we deduce (since
+$\sum_{\lambda\in\F_p}[\lambda]^{p-1}=p-1$):
+\[
+p(p-1)c^m_{1,[\mu]_m}-a_pU_{m+1}\sum_{\lambda\in\F_p}c^{m+1}_{1,[\mu]_m+p^m[\lambda]}[\lambda]^{p-1}\in p^n\Zpb,
+\]
+which, combined with \eqref{eq:4.3}, gives
+\[
+pc^{m-1}_{1,[\mu]_{m-1}}-a_p\Big(1-\frac{p^2(p-1)}{a_p^2U_{m+1}}\Big)c^m_{1,\mu}\in p^n\Zpb\quad\forall\mu\in I_m.
+\]
+This last equation is again of the form \eqref{eq:4.5}, by setting
+\[
+U_m=1-\frac{p^2(p-1)}{a_p^2U_{m+1}}\in\Zpb^\times.
+\]
+Combining it with \eqref{eq:4.4}, we similarly obtain $U_{m-1}\in\Zpb^\times$ such
+that
+\[
+pc^{m-2}_{1,[\mu]_{m-2}}-a_pU_{m-1}c^{m-1}_{1,\mu}\in p^n\Zpb\quad\forall\mu\in I_{m-1},
+\]
+which implies (since $\sum_{\lambda\in\F_p}1=p$ and
+$\sum_{\lambda\in\F_p}[\lambda]=0$ for $p\neq2$)
+\begin{align*}
+p^2c^{m-2}_{1,[\mu]_{m-2}}-a_pU_{m-1}\sum_{\lambda\in\F_p}c^{m-1}_{1,[\mu]_{m-2}+p^{m-2}[\lambda]}&\in p^n\Zpb,\\
+0-a_pU_{m-1}\sum_{\lambda\in\F_p}c^{m-1}_{1,[\mu]_{m-2}+p^{m-2}[\lambda]}[\lambda]&\in p^n\Zpb,
+\end{align*}
+whence the result, since $p^2c^{m-2}_1\in p^n\Zpb$. The induction can proceed,
+and we finish the proof as before.
+
+\begin{remark}\label{rem:4.4}
+I do not know how to treat this case when $p=2$.
+\end{remark}
+
+%======================================================================
+\section{Reduction modulo \texorpdfstring{$p$}{p}}
+
+We prove Theorem~\ref{thm:3.10}, in fact its more precise version~\ref{thm:1.4}
+from the introduction.
+
+\subsection{First computations}
+
+For $k\in\Z_{\geqslant2}$, we denote by $\sigma_{k-2}$ the representation
+$\uSym^{k-2}\Fpb^2$ of $KZ$ considered in \S\,2. For $k\in\{2,\dots,p+1\}$, it is
+known (see [\textbf{1}] for example) that $\sigma_{k-2}$ is irreducible. Moreover,
+by Proposition~\ref{prop:3.7}, we have, for $k\leqslant p+1$,
+\[
+\Tk_{k,a_p}\simeq\frac{\indG\uSym^{k-2}\Zpb^2}{(T-a_p)(\indG\uSym^{k-2}\Zpb^2)}.
+\]
+Since $\val(a_p)>0$, we deduce the following result.
+
+\begin{corollary}\label{cor:5.1}
+For $k\leqslant p+1$, we have $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb\simeq\indG\sigma_{k-2}/(T)$.
+\end{corollary}
+
+From now on, we assume $p+2\leqslant k\leqslant2p$. For $k>p+1$, the
+representations $\sigma_{k-2}$ are no longer irreducible. Let us recall the
+following elementary lemma.
+
+\begin{lemma}\label{lem:5.2}
+Let $\sigma$ be a smooth representation of $KZ$ over $\Fpb$. If $\sigma^{I(1)}$ is
+$1$-dimensional and generates $\sigma$, then $\sigma$ is irreducible.
+\end{lemma}
+
+\begin{proof}
+If $\sigma'\subset\sigma$, we have $0\neq\sigma'^{I(1)}\subset\sigma^{I(1)}$, whence
+$\sigma'^{I(1)}=\sigma^{I(1)}$ and $\sigma'=\sigma$.
+\end{proof}
+
+\begin{lemma}\label{lem:5.3}
+Let $k\in\{p+2,\dots,2p\}$.
+\begin{enumerate}[label=(\roman*)]
+\item If $k=p+2$, there is an exact sequence of representations of $KZ$
+($i\neq0,p$)
+\[
+\begin{array}{ccccccccc}
+0&\to&\sigma_1&\to&\sigma_p&\to&\sigma_{p-2}\otimes(\omega\circ\det)&\to&0\\
+&&(x,y)&\mapsto&(x^p,y^p)&&&&\\
+&&&&x^{p-i}y^i&\mapsto&(-1)^{i-1}\dbinom{p-2}{i-1}x^{p-1-i}y^{i-1}.&&
+\end{array}
+\]
+\item If $p+3\leqslant k\leqslant2p$, there is an exact sequence of
+representations of $KZ$
+\[
+0\to\sigma_{k-3-p}\otimes(\omega\circ\det)\oplus\sigma_{k-1-p}\to\sigma_{k-2}
+\to\sigma_{2p-k}\otimes(\omega^{k-1-p}\circ\det)\to0
+\]
+with, in terms of the variables $x$ and $y$:
+\begin{enumerate}[label=(\alph*)]
+\item
+\[
+x^{k-2-i}y^i\in\sigma_{k-2}\mapsto(-1)^{k-i}\binom{2p-k}{p+1-k+i}x^{p-1-i}y^{p-k+1+i}
+\]
+if $k-1-p\leqslant i\leqslant p-1$, and $x^{k-2-i}y^i\mapsto0$ otherwise;
+\item
+\[
+x^{k-3-p-i}y^i\in\sigma_{k-3-p}\otimes(\omega\circ\det)\mapsto x^{k-3-i}y^{1+i}-x^{k-2-p-i}y^{p+i}
+\]
+if $0\leqslant i\leqslant k-3-p$;
+\item
+\begin{multline*}
+x^{k-1-p-i}y^i\in\sigma_{k-1-p}\\
+\mapsto\frac{1}{\binom{k-1-p}{i}}\bigg(\binom{k-2}{i}x^{k-2-i}y^i
++\binom{k-2}{p-1+i}x^{k-1-p-i}y^{p-1+i}\bigg)
+\end{multline*}
+if $0\leqslant i\leqslant k-1-p$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $p+2\leqslant k\leqslant2p$, the sub-$\Fpb$-vector space $\sigma$ of
+$\sigma_{k-2}$ spanned by
+\[
+(x^{k-2},x^{k-3}y,\dots,x^py^{k-2-p},x^{k-2-p}y^p,\dots,xy^{k-3},y^{k-2})
+\]
+is stable under $KZ$ (since, if $p\leqslant j\leqslant2p-2$, $\binom{j}{i}\equiv0\ (p)$
+for $j+1-p\leqslant i\leqslant p-1$). A computation shows that
+$(\sigma_{k-2}/\sigma)^{I(1)}$ is $1$-dimensional over $\Fpb$, spanned by the image
+of $x^{p-1}y^{k-1-p}$, and that $\sigma_{k-2}/\sigma$ is generated over
+$\Fpb[KZ]$ by the image of $x^{p-1}y^{k-1-p}$. Hence $\sigma_{k-2}/\sigma$ is
+irreducible by Lemma~\ref{lem:5.2} and, for reasons of dimension and central
+character, must be isomorphic to $\sigma_{2p-k}\otimes(\omega^{k-1-p}\circ\det)$.
+Since the diagonal matrices stabilize $\Fpb x^{k-2-i}y^i$ for all $i$, there
+exists a scalar $c(k,i)\in\Fpb$ such that
+$x^{k-2-i}y^i\mapsto c(k,i)x^{p-1-i}y^{p-k+1+i}$ for
+$k-1-p\leqslant i\leqslant p-1$ (do not forget the twist by $\omega^{k-1-p}$!).
+Normalizing $c(k,k-1-p)=1$ and letting $K$ act on $x^{p-1}y^{k-1-p}$, a
+computation gives
+\[
+c(k,i)=(-1)^{k-i}\binom{2p-k}{p+1-k+i}.
+\]
+For $k>p+2$, by expanding $\kappa\cdot(x^{k-3}y-x^{k-2-p}y^p)$ for $\kappa\in K$,
+one sees that the subrepresentation generated by $x^{k-3}y-x^{k-2-p}y^p$ is
+exactly the span of $(x^{k-2-i}y^i-x^{k-1-p-i}y^{p-1+i},\ 1\leqslant i\leqslant k-2-p)$.
+Since $x^{k-3}y-x^{k-2-p}y^p$ is, up to a scalar, the only vector in it invariant
+under $I(1)$ (one checks this by a simple computation), it is irreducible by
+\ref{lem:5.2} and must be isomorphic to $\sigma_{k-3-p}\otimes(\omega\circ\det)$ in
+view of its dimension and central character. As before, by computing the action
+of $K$ on $x^{k-3}y-x^{k-2-p}y^p$, one obtains the explicit isomorphism of the
+statement in terms of $x$, $y$. For $k>p+2$, by expanding $\kappa\cdot x^{k-2}$
+for $\kappa\in K$, one sees that the subrepresentation generated by $x^{k-2}$ is
+exactly the span of
+\[
+\binom{k-2}{i}x^{k-2-i}y^i+\binom{k-2}{p-1+i}x^{k-1-p-i}y^{p-1+i},\quad0\leqslant i\leqslant k-1-p.
+\]
+Since
+\[
+\binom{k-2}{i}+\binom{k-2}{p-1+i}\equiv\binom{k-1-p}{i}\in\Z_p^\times
+\]
+for $0\leqslant i\leqslant k-1-p$, it has zero intersection with the previous
+one. One checks in the same way, by a computation and Lemma~\ref{lem:5.2}, that
+it is irreducible and isomorphic to $\sigma_{k-1-p}$ as in the statement.
+\end{proof}
+
+Recall that we have a surjection
+\[
+\frac{\indG\sigma_{k-2}}{T(\indG\sigma_{k-2})}\twoheadrightarrow\Tk_{k,a_p}\otimes_{\Zpb}\Fpb
+\]
+for all $k\geqslant2$.
+
+\begin{corollary}\label{cor:5.4}
+Let $k\in\{p+2,\dots,2p\}$.
+\begin{enumerate}[label=(\roman*)]
+\item If $k=p+2$, there is an isomorphism of representations of $G$
+\[
+\frac{\indG\sigma_p}{T(\indG\sigma_p)}\xrightarrow{\ \sim\ }(\indG\sigma_{p-2})\otimes\omega\circ\det.
+\]
+\item If $p+3\leqslant k\leqslant2p$, there is an exact sequence of
+representations of $G$
+\begin{multline*}
+0\to(\indG\sigma_{k-3-p})\otimes\omega\circ\det\to\frac{\indG\sigma_{k-2}}{T(\indG\sigma_{k-2})}\\
+\to(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det\to0.
+\end{multline*}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:5.3}, we have an exact sequence
+\begin{multline*}
+0\to(\indG\sigma_{k-3-p})\otimes\omega\circ\det\oplus\indG\sigma_{k-1-p}\to\indG\sigma_{k-2}\\
+\to(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det\to0,
+\end{multline*}
+with the convention that $(\indG\sigma_{k-3-p})\otimes\omega\circ\det=0$ if
+$k=p+2$. Let
+\[
+v=\sum_{i=0}^{k-2}c_ix^{k-2-i}y^i\in\sigma_{k-2};
+\]
+formulas \eqref{eq:2.7} and \eqref{eq:2.8} together with Lemmas~\ref{lem:2.3}
+and~\ref{lem:5.3} give $T([\Id,v])\in\indG\sigma_{k-1-p}$. Since this holds for
+all $v$, we have
+\[
+T(\indG\sigma_{k-2})\subset\indG\sigma_{k-1-p}.
+\]
+Consider $v=x^{p-1}y^{k-1-p}-y^{k-2}$; the same computation gives
+$T([\Id,v])=[\alpha,-y^{k-2}]$. Now, in $\indG\sigma_{k-2}$, $[\alpha,-y^{k-2}]$
+generates $\indG\sigma_{k-1-p}$, since $y^{k-2}$ generates $\sigma_{k-1-p}$ (see
+the proof of Lemma~\ref{lem:5.3}). Hence $\indG\sigma_{k-1-p}$ disappears in the
+quotient. This completes the proof.
+\end{proof}
+
+\subsection{Descent lemmas}
+
+The three lemmas of this subsection will be used to compute
+$\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ when $\val(a_p)\geqslant1$.
+
+\begin{lemma}\label{lem:5.5}
+Assume $k=p+2$ and $\val(a_p)\geqslant1$. Let $n\in\Z_{>0}$ and $f\in B_n(\Qpb)$ be
+such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(f)\in\indG\uSym^p\Zpb^2$;
+\item the image of $(T-a_p)(f)$ in $(\indG\sigma_{p-2})\otimes\omega\circ\det$ lies
+in $B_n(\Fpb)$.
+\end{enumerate}
+Then there exists $h\in B_{n-1}(\Qpb)$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(h)\in\indG\uSym^p\Zpb^2$;
+\item $(T-a_p)(h)$ and $(T-a_p)(f)$ have the same image in
+$(\indG\sigma_{p-2})\otimes\omega\circ\det$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We write
+\[
+f=\sum_{m=0}^n(f^0_m+f^1_m)\quad\text{with}\quad
+f^0_m=\sum_{\mu\in I_m}[g^0_{m,\mu},v^m_\mu],\ \ f^1_m=\sum_{\mu\in I_m}[g^1_{m,\mu},w^m_\mu],
+\]
+and we note that $v^m_\mu,w^m_\mu\in p^{-1}\uSym^p\Zpb^2$ for all $m,\mu$, by the
+reasoning of \S\,\ref{sss:4.2.1}. Write
+\[
+v^m_\mu=\sum_{i=0}^pc^m_{i,\mu}x^{p-i}y^i.
+\]
+From $T^+(f^0_n)\in\indG\uSym^p\Zpb^2$, we get $c^n_{i,\mu}\in\Zpb$ if
+$i\notin\{1,p\}$ and $c^n_{1,\mu}+c^n_{p,\mu}\in\Zpb$. From
+$T^+(f^0_n)\in B_{n+1}(\Zpb)\mapsto0$ in $\indG\sigma_{p-2}$, we get
+$\val(c^n_{1,\mu})>-1$, hence $\val(c^n_{p,\mu})>-1$ and $a_pf^0_n\mapsto0$ in
+$\indG\sigma_{p-2}$. First assume $n>1$. For all $\mu\in I_{n-2}$, let
+$(\delta^{n-2}_{i,\mu})_{0\leqslant i\leqslant p-1}$ be the unique $p$-tuple of
+$\Qpb^p$ such that
+\[
+\sum_{i=0}^{p-1}\delta^{n-2}_{i,\mu}(-[\lambda])^i=\sum_{\nu\in\F_p}
+c^n_{p,\mu+p^{n-2}[\lambda]+p^{n-1}[\nu]}[\nu]^p.
+\]
+Note that $\val(\delta^{n-2}_{i,\mu})>-1$ for all $i$. Set
+\[
+\tilde f^0_{n-2}=f^0_{n-2}+\sum_{\mu\in I_{n-2}}\Big[g^0_{n-2,\mu},\sum_{i=0}^{p-1}\delta^{n-2}_{i,\mu}x^{p-i}y^i\Big].
+\]
+We have $a_p\tilde f^0_{n-2}-a_pf^0_{n-2}\mapsto0$ in $\indG\sigma_p$ and, from
+$T^-(f^0_n)+T^+(f^0_{n-2})\in\indG\uSym^p\Zpb^2$, we deduce
+$T^+(\tilde f^0_{n-2})\in\indG\uSym^p\Zpb^2$ (the $\delta^{n-2}_{i,\mu}$ are
+designed for that). From $p\mid\binom{p}{j}$ for $1\leqslant j\leqslant p-1$, we
+deduce $T^-(f^0_n)+T^+(f^0_{n-2})-T^+(\tilde f^0_{n-2})\mapsto0$ in
+$\indG\sigma_{p-2}$ by Corollary~\ref{cor:2.5}. One also checks that
+\[
+T^-(f^0_{n-2})-T^-(\tilde f^0_{n-2})\in\indG\uSym^p\Zpb^2\quad\text{and}\quad
+T^-(f^0_{n-2})-T^-(\tilde f^0_{n-2})\mapsto0
+\]
+in $\indG\sigma_p$. By the same reasoning applied to $\beta\cdot f$, we modify
+$f^1_{n-2}$ into $\tilde f^1_{n-2}$. Then
+\[
+h=f-(f^0_n+f^1_n)+(\tilde f^0_{n-2}-f^0_{n-2})+(\tilde f^1_{n-2}-f^1_{n-2})\in B_{n-1}(\Qpb)
+\]
+works. For $n=1$, we modify the term $f^1_0=[\alpha,w]$ by setting
+\[
+\tilde f^1_0=[\alpha,w+\delta(x^p-xy^{p-1})],
+\]
+where $\delta=\sum_{\nu\in\F_p}c^1_{p,[\nu]}[\nu]^p$. Then
+\[
+T^+(\tilde f^1_0)-T^+(f^1_0)\in\Ker(\indG\uSym^p\Zpb^2\to\indG\sigma_p),\qquad
+T^-(\tilde f^1_0)\in\indG\uSym^p\Zpb^2
+\]
+($\delta$ is designed for that) and
+$T^-(f^0_1)+T^-(f^1_0)-T^-(\tilde f^1_0)\mapsto0$ in $\indG\sigma_{p-2}$. We
+eliminate $f^0_1$ as we eliminated $f^0_n$, and then similarly with $f^1_1$ by
+correcting $f^0_0=[\Id,v]$.
+\end{proof}
+
+\begin{lemma}\label{lem:5.6}
+Assume $p+3\leqslant k\leqslant2p$ and $\val(a_p)=1$. Let $n\in\Z_{>0}$ and
+$f\in B_n(\Qpb)$ be such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(f)\in\indG\uSym^{k-2}\Zpb^2$;
+\item the image of $(T-a_p)(f)$ in $(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det$
+lies in $B_{n-1}(\Fpb)$.
+\end{enumerate}
+Then there exists $h\in B_{n-1}(\Qpb)$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(h)\in\indG\uSym^{k-2}\Zpb^2$;
+\item $(T-a_p)(h)$ and $(T-a_p)(f)$ have the same image in
+$(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Note that here we require the image of $(T-a_p)(f)$ to lie in $B_{n-1}(\Fpb)$, and
+not only in $B_n(\Fpb)$ as in the previous lemma. We keep the notation of the
+previous proof. We still have $c^m_{i,\mu}\in p^{-1}\Zpb$ for all $i,m,\mu$
+(\S\,\ref{sss:4.2.1}). In particular, $T^+(f^0_n)$ and $T^+(f^0_{n-1})$ have zero
+image in $\indG\sigma_{2p-k}$. By hypothesis, the image there of
+$a_pf_n\in S_n(\Zpb)$ is therefore also zero, i.e.\ the elements
+$c^n_{k-1-p,\mu},\dots,c^n_{p-1,\mu}$ for $\mu\in I_n$ have valuation $>-1$. From
+\[
+T^+(f^0_n)\in\indG\uSym^{k-2}\Zpb^2,
+\]
+we get $c^n_{i,\mu}\in\Zpb$ if $i\notin\{1,\dots,k-1-p,p,\dots,k-2\}$ and
+$c^n_{i,\mu}+c^n_{i+p-1,\mu}\in\Zpb$ if $i\in\{1,\dots,k-1-p\}$. Hence
+\[
+c^n_{k-2,\mu}=(c^n_{k-1-p,\mu}+c^n_{k-2,\mu})-c^n_{k-1-p,\mu}
+\]
+also has valuation $>-1$. First assume $n>1$ and, for $\mu\in I_{n-2}$, let
+$(\delta^{n-2}_{i,\mu})_{0\leqslant i\leqslant p-1}\in\Qpb^p$ be such that
+\[
+\sum_{i=0}^{p-1}\delta^{n-2}_{i,\mu}(-[\lambda])^i=\sum_{\nu\in\F_p}
+c^n_{k-2,\mu+p^{n-2}[\lambda]+p^{n-1}[\nu]}[\nu]^{k-2}.
+\]
+Set
+\[
+\tilde f^0_{n-2}=f^0_{n-2}+\sum_{\mu\in I_{n-2}}\Big[g^0_{n-2,\mu},\sum_{i=0}^{p-1}\delta^{n-2}_{i,\mu}x^{k-2-i}y^i\Big].
+\]
+Using
+\[
+p\,\Big|\binom{k-2}{j}\quad\text{and}\quad p^2\,\Big|\,p\binom{k-3}{j}
+\]
+when $k-1-p\leqslant j\leqslant p-1$, one checks with Corollary~\ref{cor:2.5} that
+$T^-(f^0_n)+T^+(f^0_{n-2})$ and $T^+(\tilde f^0_{n-2})$ have the same image in
+$\indG\sigma_{2p-k}$, as well as the other properties of the previous proof. One
+finishes as before.
+\end{proof}
+
+\begin{lemma}\label{lem:5.7}
+Assume $p+3\leqslant k\leqslant2p$ and $\val(a_p)=1$. Let $n\in\Z_{>1}$ and
+$f\in B_n(\Qpb)$ be such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(f)\in\indG\uSym^{k-2}\Zpb^2$;
+\item the image of $(T-a_p)(f)$ in $\indG\sigma_{k-2}$ lies in $B_{n-2}(\Fpb)$.
+\end{enumerate}
+Then there exists $h\in B_{n-1}(\Qpb)$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(h)\in\indG\uSym^{k-2}\Zpb^2$;
+\item $(T-a_p)(h)$ and $(T-a_p)(f)$ have the same image in $\indG\sigma_{k-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We take up the notation of the previous proof again and denote images in
+$\indG\sigma_{k-2}$ by an overline. From $\ov{T^+(f^0_n)}=0$, we get
+$\val(c^n_{i,\mu})>-1$ for all $i$. In particular $\ov{a_pf^0_n}=0$ and therefore,
+by hypothesis, $\ov{T^+(f^0_{n-1})}=0$, whence $\ov{a_pf^0_{n-1}}=0$ again, and
+$\ov{T^-(f^0_n)+T^+(f^0_{n-2})}=0$ by hypothesis. We modify $f^0_{n-2}$ into
+$\tilde f^0_{n-2}$ exactly as in the previous proof. It is clear that we have
+\[
+\ov{a_pf^0_{n-2}}=\ov{a_p\tilde f^0_{n-2}}\quad\text{and}\quad
+\ov{T^-(f^0_{n-2})-T^-(\tilde f^0_{n-2})}=0.
+\]
+Let us show that $\ov{T^+(\tilde f^0_{n-2})}=0$. The only coordinates which might
+not be zero are
+\[
+\sum_{i=1}^{k-2}\ov{ip\tilde c^{\,n-2}_{i,\mu}}(-\lambda)^{i-1}=\sum_{i=1}^{k-2}\ov{ipc^{n-2}_{i,\mu}}(-\lambda)^{i-1}
+\]
+($\mu\in I_{n-2}$, $\lambda\in\F_p$, and with obvious notation). From
+$\ov{T^-(f^0_n)+T^+(f^0_{n-2})}=0$, we get, for all $\mu,\lambda$,
+\begin{gather*}
+(k-2)\ov{\sum_{\nu\in\F_p}c^n_{k-2,\mu+p^{n-2}[\lambda]+p^{n-1}[\nu]}[\nu]^{k-3}}
++\sum_{i=1}^{k-2}\ov{ipc^{n-2}_{i,\mu}}(-\lambda)^{i-1}=0,\\
+\binom{k-2}{p}\ov{\sum_{\nu\in\F_p}c^n_{k-2,\mu+p^{n-2}[\lambda]+p^{n-1}[\nu]}[\nu]^{k-2-p}}=0;
+\end{gather*}
+since $[\nu]^{k-3}=[\nu]^{k-2-p}$ $\forall\nu\in\F_p$ because $k>p+2$, and since
+$\binom{k-2}{p}\in\Z_p^\times$, we indeed have
+\[
+\sum_{i=1}^{k-2}\ov{ipc^{n-2}_{i,\mu}}(-\lambda)^{i-1}=0.
+\]
+We then modify $f$ as before.
+\end{proof}
+
+\subsection{Reduction modulo \texorpdfstring{$p$}{p}}
+
+We determine $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ for $p+2\leqslant k\leqslant2p$ and
+$p\neq2$.
+
+\subsubsection{}\label{sss:5.3.1}
+We begin with the case $\val(a_p)<1$. First assume $p+3\leqslant k\leqslant2p$ and
+consider
+\[
+f=[\Id,a_p^{-1}(x^{k-3}y-x^{k-2-p}y^p)].
+\]
+We have $T(f)\in pa_p^{-1}(\indG\uSym^{k-2}\Zpb^2)$ by Lemmas~\ref{lem:2.3}
+and~\ref{lem:2.4}. The reduction
+\[
+\indG\uSym^{k-2}\Zpb^2\twoheadrightarrow\indG\sigma_{k-2}
+\]
+sends $T(f)-a_pf$ to $-\ov{a_pf}=[\Id,-x^{k-3}y+x^{k-2-p}y^p]$, which is the image
+of $[\Id,-x^{k-3-p}]\in(\indG\sigma_{k-3-p})\otimes\omega\circ\det$ under the map
+of Lemma~\ref{lem:5.3}. Since $[\Id,x^{k-3-p}]$ generates $\indG\sigma_{k-3-p}$
+and becomes zero in $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$, we see by
+Corollary~\ref{cor:5.4} that $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ is, for
+$p+2\leqslant k\leqslant2p$ and $\val(a_p)<1$, a quotient of
+$(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det$ (for $k=p+2$, this is
+statement \ref{cor:5.4}(i)).
+
+For $p+2\leqslant k\leqslant2p$, consider $f=f_0+f_2$ with
+\begin{align*}
+f_2&=\sum_{\lambda\in\F_p}[g^0_{2,p[\lambda]},v_\lambda],\\
+f_0&=[\Id,a_p^{-1}(p-1)(x^{k-2}-x^{k-1-p}y^{p-1})],
+\end{align*}
+where $v_\lambda=a_p^{-1}[\lambda]^{2p-k}(x^{p-1}y^{k-1-p}-y^{k-2})$. By formulas
+\eqref{eq:2.2}, \eqref{eq:2.4}, \eqref{eq:2.3} and \eqref{eq:2.6}, we have
+\[
+T^-(f_0)\in pa_p^{-1}(\indG\uSym^{k-2}\Zpb^2)\quad\text{and}\quad
+T^+([g^0_{2,p[\lambda]},v_\lambda])\in pa_p^{-1}(\indG\uSym^{k-2}\Zpb^2)
+\]
+for all $\lambda$. By Corollary~\ref{cor:2.5}, we have
+\[
+T^-(f_2)+T^+(f_0)\in pa_p^{-1}(\indG\uSym^{k-2}\Zpb^2)
+\]
+(note for this that $p\mid\sum_{\lambda\in\F_p}[\lambda]^i$ if $i=0$ or if
+$p-1\nmid i$, that $\sum_{\lambda\in\F_p}[\lambda]^i=p-1$ if $i\neq0$ and $p-1\mid i$,
+and that $p\mid\binom{k-2}{p-1}$). Under the reduction
+$\indG\uSym^{k-2}\Zpb^2\twoheadrightarrow\indG\sigma_{k-2}$:
+\begin{align*}
+T(f)-a_pf\mapsto{}&-\ov{a_pf}\\
+={}&-\sum_{\lambda\in\F_p}[g^0_{2,p[\lambda]},\lambda^{2p-k}(x^{p-1}y^{k-1-p}-y^{k-2})]
++[\Id,x^{k-2}-x^{k-1-p}y^{p-1}]
+\end{align*}
+and, under the surjection
+$\indG\sigma_{k-2}\twoheadrightarrow(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det$
+of Corollary~\ref{cor:5.4}:
+\[
+-\ov{a_pf}\mapsto-\sum_{\lambda\in\F_p}[g^0_{2,p[\lambda]},\lambda^{2p-k}x^{2p-k}]
++(-1)^{k-p}[\Id,y^{2p-k}]=-T([g^0_{1,0},(-1)^{2p-k}y^{2p-k}])
+\]
+(cf.\ Lemma~\ref{lem:2.3} and formulas \eqref{eq:2.7} and \eqref{eq:2.8}). Since
+$[g^0_{1,0},y^{2p-k}]$ generates $\indG\sigma_{2p-k}$ and since
+$T(f)-a_pf\mapsto0$ in $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$, we see that the latter is
+a non-zero quotient (because $\Tk_{k,a_p}$ is free) of
+$(\indG\sigma_{2p-k}/(T))\otimes(\omega^{k-1-p}\circ\det)$. But this
+representation is irreducible (cf.\ [\textbf{2}]), so we have proved the
+following result.
+
+\begin{proposition}\label{prop:5.8}
+For $p+2\leqslant k\leqslant2p$ and $\val(a_p)<1$ (and $k\neq4$ if $p=2$), we have
+$\Tk_{k,a_p}\otimes_{\Zpb}\Fpb\simeq(\indG\sigma_{2p-k}/(T))\otimes(\omega^{k-1-p}\circ\det)$.
+\end{proposition}
+
+\begin{remark}\label{rem:5.9}
+All of this would remain valid for $p=2$ and $k=4$ if we knew that
+$\Tk_{4,a_2}$ is free over $\bar{\Z}_2$ (otherwise
+$\Tk_{4,a_2}\otimes_{\bar{\Z}_2}\bar{\F}_2$ might be zero).
+\end{remark}
+
+\begin{remark}\label{rem:5.10}
+Assume $k=p+2$ and replace $a_p^{-1}$ by $\delta^{-1}$ in the expression of $f$,
+where $\delta$ is whichever of the elements $p$, $a_p$ has the smaller valuation.
+Then $T(f)-a_pf\in\indG\uSym^p\Zpb^2$ but $f\notin\indG\uSym^p\Zpb^2$
+(cf.\ Proposition~\ref{prop:3.7}).
+\end{remark}
+
+\subsubsection{}\label{sss:5.3.2}
+Assume $\val(a_p)>1$ and $p+3\leqslant k\leqslant2p$. Consider $f=f_0+f_2$ with
+\begin{align*}
+f_2&=\sum_{\lambda\in\F_p}[g^0_{2,p[\lambda]},p^{-1}[\lambda]^{2p-k}(x^{p-1}y^{k-1-p}-y^{k-2})],\\
+f_0&=[\Id,p^{-1}(p-1)(x^{k-2}-x^{k-1-p}y^{p-1})].
+\end{align*}
+With Corollary~\ref{cor:2.5}, one checks that
+\begin{align*}
+T^-(f_0)&\in p(\indG\uSym^{k-2}\Zpb^2),\\
+T^+(f_2)&\in p(\indG\uSym^{k-2}\Zpb^2)+\sum_{\mu\in I_3}[g^0_{3,\mu},\Zpb x^{k-3}y]
+\end{align*}
+and
+\begin{multline*}
+T^-(f_2)+T^+(f_0)+\binom{k-2}{p-1}\frac{p-1}{p}[g^0_{1,0},x^{k-1-p}y^{p-1}]\\
+\in p(\indG\uSym^{k-2}\Zpb^2)+\sum_{\mu\in I_1}[g^0_{1,\mu},\Zpb x^{k-3}y+\Zpb y^{k-2}]
+\end{multline*}
+(the term in $y^{k-2}$ on the right is unnecessary if $k<2p$). Since
+$(x^{k-3}y,y^{k-2})\in\sigma_{k-2}^2\mapsto0\in\sigma_{2p-k}$ by
+Lemma~\ref{lem:5.3} (recall that $k\geqslant p+3$) and since
+$a_pf\mapsto0\in\indG\sigma_{k-2}$ because $\val(a_p)>1$, we have
+\begin{align*}
+T(f)-a_pf\mapsto{}&(-1)^{k-p}\ov{\binom{k-2}{p-1}\frac{p-1}{p}}[g^0_{1,0},y^{2p-k}]\\
+={}&\frac{1}{k-1}[g^0_{1,0},(-1)^{2p-k}y^{2p-k}]\in\indG\sigma_{2p-k}.
+\end{align*}
+But $[g^0_{1,0},y^{2p-k}]$ generates $\indG\sigma_{2p-k}$; hence, by
+Corollary~\ref{cor:5.4}, $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ is a quotient of
+$(\indG\sigma_{k-3-p})\otimes\omega\circ\det$ for $p+3\leqslant k\leqslant2p$ and
+$\val(a_p)>1$.
+
+Consider $f=[\Id,p^{-1}(x^{k-3}y-x^{k-2-p}y^p)]$. Under the surjection onto
+$\indG\sigma_{k-2}$, we have $a_pf\mapsto0$,
+$T^+(f)\mapsto\sum_{\mu\in I_1}[g^0_{1,\mu},x^{k-3}y]$, $T^-(f)\mapsto0$ if
+$k>p+3$, and $T^-(f)\mapsto-[\alpha,xy^p]$ if $k=p+3$. By Lemma~\ref{lem:5.3} and
+Corollary~\ref{cor:5.4}, the image of $T(f)-a_pf$ (or of $T(f)$) in
+$(\indG\sigma_{k-2})/(T)$ therefore lies in $(\indG\sigma_{k-3-p})\otimes\omega\circ\det$
+and is equal to
+\[
+\frac{1}{k-1}\sum_{\mu\in I_1}[g^0_{1,\mu},x^{k-3-p}]\quad\text{if } k>p+3
+\]
+and
+\[
+\frac12\sum_{\mu\in I_1}[g^0_{1,\mu},1]+\tfrac12[\alpha,1]\quad\text{if } k=p+3,
+\]
+that is, in all cases, $(1/(k-1))T([\Id,x^{k-3-p}])$. This means that
+$\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ is a non-zero quotient of
+$(\indG\sigma_{k-3-p}/(T))\otimes(\omega\circ\det)$. Since this representation is
+irreducible (cf.\ [\textbf{2}]), we finally obtain the following result.
+
+\begin{proposition}\label{prop:5.11}
+For $p+3\leqslant k\leqslant2p$ and $\val(a_p)>1$, we have
+$\Tk_{k,a_p}\otimes_{\Zpb}\Fpb\simeq(\indG\sigma_{k-3-p}/(T))\otimes(\omega\circ\det)$.
+\end{proposition}
+
+\subsubsection{}\label{sss:5.3.3}
+Assume $\val(a_p)\geqslant1$, $k=p+2$ and $p\neq2$ (the case $p=2$ would work but
+would require more computations, and in any case we have excluded it from the
+statements). Consider
+\[
+f=\sum_{\mu\in I_1}[g^0_{1,\mu},p^{-1}(x^{p-1}y-y^p)]
+\]
+and denote by $\ov{T^+(f)}$ and $\ov{T^-(f)}$ the images of $T^+(f)$ and $T^-(f)$
+in $\indG\sigma_p$. A computation gives (Corollary~\ref{cor:2.5})
+\begin{align*}
+\ov{T^+(f)}&=\sum_{\mu\in I_1}\sum_{\lambda\in\F_p}[g^0_{2,\mu+p[\lambda]},x^{p-1}y],\\
+\ov{T^-(f)}&=\sum_{j=0}^p\bigg(\binom{p}{j}\sum_{\lambda\in\F_p}\ov{(-p^{-1})[\lambda]^{p-j}}\bigg)[\Id,x^{p-j}y^j]\\
+&=[\Id,x^{p-1}y-y^p],
+\end{align*}
+so the image of $T(f)-a_pf$ in $(\indG\sigma_{p-2})\otimes\omega\circ\det$ is
+\[
+\sum_{\mu\in I_2}[g^0_{2,\mu},x^{p-2}]-\ov{\frac{a_p}{p}}\sum_{\mu\in I_1}[g^0_{1,\mu},x^{p-2}]+[\Id,x^{p-2}]
+=\Big(T^2-\ov{\frac{a_p}{p}}T+1\Big)([\Id,x^{p-2}]).
+\]
+For $\val(a_p)\geqslant1$, $\Tk_{p+2,a_p}\otimes_{\Zpb}\Fpb$ is therefore a
+non-zero quotient of
+\[
+\frac{\indG\sigma_{p-2}}{(T^2-\ov{(a_p/p)}T+1)}\otimes\omega\circ\det.
+\]
+In view of the results of [\textbf{1}], such a quotient can only be of the form
+$\indG\sigma_{p-2}/(T-\lambda)\otimes\omega\circ\det$, where
+$\lambda^2-\ov{(a_p/p)}\lambda+1=0$ in $\Fpb$. If this is the case, then there exists
+$f\in\indG\uSym^p\Qpb^2$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(f)\in\indG\uSym^p\Zpb^2$;
+\item $(T-a_p)(f)\mapsto(T-\lambda)([\Id,x^{p-2}])\in B_1(\Fpb)\subset\indG\sigma_{p-2}$.
+\end{enumerate}
+By Lemma~\ref{lem:5.5} and an obvious induction, we may take $f$ in $B_0(\Qpb)$,
+i.e.\ $f=[\Id,v]+[\alpha,w]$ with $v,w\in p^{-1}\uSym^p\Zpb^2$. Hence
+$a_pf\in\indG\uSym^p\Zpb^2$ and $T(f)\in\indG\uSym^p\Zpb^2$, i.e.\
+$T([\Id,v])\in\indG\uSym^p\Zpb^2$ and $T([\alpha,w])\in\indG\uSym^p\Zpb^2$ (the
+supports being disjoint). From formulas \eqref{eq:2.4} and \eqref{eq:2.6}, we get
+$v\in\uSym^p\Zpb^2$, and similarly $w\in\uSym^p\Zpb^2$. But then the image of
+$(T-a_p)(f)$ in $\indG\sigma_{p-2}$ is zero and cannot be equal to
+$(T-\lambda)([\Id,x^{p-2}])$. Hence no such $f$ exists, and we have the following
+statement.
+
+\begin{proposition}\label{prop:5.12}
+For $k=p+2$, $\val(a_p)\geqslant1$ and $p\neq2$, we have
+\[
+\Tk_{p+2,a_p}\otimes_{\Zpb}\Fpb\simeq\frac{\indG\sigma_{p-2}}{(T^2-\ov{(a_p/p)}T+1)}\otimes\omega\circ\det.
+\]
+\end{proposition}
+
+\begin{remark}\label{rem:5.13}
+This result is still valid for $p=2$.
+\end{remark}
+
+\subsubsection{}\label{sss:5.3.4}
+There remains the case $\val(a_p)=1$ and $p+3\leqslant k\leqslant2p$. Consider
+$f=f_0+f_2$ as in \S\,\ref{sss:5.3.2}. We have seen that
+\[
+T(f)\mapsto\frac{1}{k-1}[g^0_{1,0},(-1)^{2p-k}y^{2p-k}]\in\indG\sigma_{2p-k},
+\]
+and the same computation as in \S\,\ref{sss:5.3.1} gives
+\[
+-a_pf\mapsto-\ov{\frac{a_p}{p}}T([g^0_{1,0},(-1)^{2p-k}y^{2p-k}])\in\indG\sigma_{2p-k}.
+\]
+Hence the image of $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ in
+$(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det$ is a quotient of
+$(\indG\sigma_{2p-k}/(T-\lambda^{-1}))\otimes(\omega^{k-1-p}\circ\det)$, where
+$\lambda=\ov{(k-1)a_p/p}\in\Fpb^\times$. If it is a proper quotient, then it is
+either zero, or $1$-dimensional if $k=2p$ and $\lambda=\pm1$ (see [\textbf{1}]). In
+both cases, there exists $f\in\indG\uSym^{k-2}\Qpb^2$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(f)\in\indG\uSym^{k-2}\Zpb^2$;
+\item the image of $(T-a_p)(f)$ in $\indG\sigma_{2p-k}$ is non-zero and lies in
+$B_0(\Fpb)$.
+\end{enumerate}
+By Lemma~\ref{lem:5.6} and an induction, we may take $f=[\Id,v]+[\alpha,w]$ with
+$v,w\in p^{-1}\uSym^{k-2}\Zpb^2$. As before, we have
+\[
+T([\Id,v]),\ T([\alpha,w])\in\indG\uSym^{k-2}\Zpb^2.
+\]
+If
+\[
+v=\sum_{i=0}^{k-2}c_ix^{k-2-i}y^i,
+\]
+this implies in particular $c_i\in\Zpb$ for $i\in\{k-1-p,\dots,p-1\}$ and $i=k-2$.
+We deduce
+\[
+(T-a_p)([\Id,v])\mapsto0\in\indG\sigma_{2p-k}
+\]
+and similarly
+\[
+(T-a_p)([\alpha,w])\mapsto0\in\indG\sigma_{2p-k},
+\]
+which is a contradiction. Hence the image of $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ in
+$(\indG\sigma_{2p-k})\otimes\omega^{k-1-p}\circ\det$ is exactly
+$(\indG\sigma_{2p-k}/(T-\lambda^{-1}))\otimes(\omega^{k-1-p}\circ\det)$.
+
+Consider $f=[\Id,p^{-1}(x^{k-3}y-x^{k-2-p}y^p)]$. We saw in \S\,\ref{sss:5.3.2}
+that
+\[
+T(f)\mapsto\frac{1}{k-1}T([\Id,x^{k-3-p}])\in\indG\sigma_{k-p-3},
+\]
+and the same computation as in \S\,\ref{sss:5.3.1} gives
+\[
+-a_pf\mapsto-\ov{\frac{a_p}{p}}[\Id,x^{k-3-p}]\in\indG\sigma_{k-3-p}.
+\]
+Hence $\Tk_{k,a_p}\otimes_{\Zpb}\Fpb$ contains a quotient of
+$(\indG\sigma_{k-3-p}/(T-\lambda))\otimes(\omega\circ\det)$, with $\lambda$ as
+above. If it is a proper quotient, it is either zero, or $1$-dimensional if
+$k=p+3$ and $\lambda=\pm1$ (cf.\ [\textbf{1}]). In both cases, there exists
+$f\in\indG\uSym^{k-2}\Qpb^2$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $(T-a_p)(f)\in\indG\uSym^{k-2}\Zpb^2$;
+\item the image of $(T-a_p)(f)$ in $\indG\sigma_{k-2}$ is non-zero and lies in
+$B_0(\Fpb)\cap\indG\sigma_{k-3-p}$.
+\end{enumerate}
+By Lemma~\ref{lem:5.7}, we may take $f=f_0+f_1$ with
+$f_i=f^0_i+f^1_i\in S_i(\Fpb)$ ($i=0,1$). With the notation of the proof of
+\ref{lem:5.7}, we have $\ov{T^+(f_1)}=0$ by hypothesis, whence, as in
+\emph{loc.\ cit.}, $\ov{a_pf_1}=0$. Hence $\ov{T^+(f_0)}=0$, whence again
+$\ov{a_pf_0}=0$. I claim that we also have $\ov{T^-(f_1)+T^-(f_0)}=0$. By
+symmetry, it suffices to show that $\ov{T^-(f^0_1)+T^-(f^1_0)}=0$. Since
+$\ov{T^-(f^0_1)+T^-(f^1_0)}$ lies in the image of $\indG\sigma_{k-3-p}$ (by
+hypothesis), the coordinates of the terms in $x^{k-2-j}y^j$ are zero for $j=0$,
+$j=k-2$ and $k-1-p\leqslant j\leqslant p-1$ (cf.\ Lemma~\ref{lem:5.3}). Let
+$j\in\{1,\dots,k-2-p\}$; the sum of the coordinates of $x^{k-2-j}y^j$ and
+$x^{k-1-p-j}y^{p-1+j}$ must be zero by \ref{lem:5.3}. This implies (with
+$\ov{pf^1_0}=\ov{pf^0_1}=0$)
+\[
+\ov{\binom{k-2}{j}+\binom{k-2}{p-1+j}}\sum_{\nu\in\F_p}\ov{c^1_{k-2,[\nu]}[\nu]^{k-2-j}}
+=\ov{\binom{k-1-p}{j}}\sum_{\nu\in\F_p}\ov{c^1_{k-2,[\nu]}[\nu]^{k-2-j}}=0
+\]
+for $1\leqslant j\leqslant k-2-p$, from which we deduce the vanishing of the
+remaining coordinates. The hypotheses finally imply $\ov{(T-a_p)(f)}=0$, which is
+impossible. We have therefore proved the following statement.
+
+\begin{proposition}\label{prop:5.14}
+For $p+3\leqslant k\leqslant2p$ and $\val(a_p)=1$, there is an exact sequence
+\[
+0\to\frac{\indG\sigma_{k-3-p}}{(T-\lambda)}\otimes\omega\circ\det\to\Tk_{k,a_p}\otimes_{\Zpb}\Fpb
+\to\frac{\indG\sigma_{2p-k}}{(T-\lambda^{-1})}\otimes\omega^{k-1-p}\circ\det\to0,
+\]
+where $\lambda=\ov{(k-1)a_p/p}\in\Fpb^\times$.
+\end{proposition}
+
+%======================================================================
+\section{Some verifications}
+
+We verify some cases of Conjecture~\ref{conj:3.9}.
+
+\subsection{Special cases}
+
+Recall (see the introduction) that Conjecture~\ref{conj:3.9} together with
+Theorem~\ref{thm:1.4} implies the following very explicit conjecture.
+
+\begin{conjecture}\label{conj:6.1}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Assume $k\leqslant p+1$. Then $\bar V_{k,a_p}=\ind(\omega_2^{k-1})$.
+\item Assume $k=p+2$. Then
+  \begin{enumerate}[label=(\alph*)]
+  \item if $\val(a_p)<1$, $\bar V_{p+2,a_p}=\ind(\omega_2^2)$;
+  \item if $\val(a_p)\geqslant1$,
+  \[
+  \bar V_{p+2,a_p}=\begin{pmatrix}\omega\mu_\lambda&0\\0&\omega\mu_{\lambda^{-1}}\end{pmatrix},
+  \]
+  where $\lambda^2-\ov{(a_p/p)}\lambda+1=0$ in $\Fpb$.
+  \end{enumerate}
+\item Assume $p+3\leqslant k\leqslant2p$. Then
+  \begin{enumerate}[label=(\alph*)]
+  \item if $\val(a_p)<1$, $\bar V_{k,a_p}=\ind(\omega_2^{k-p})$;
+  \item if $\val(a_p)=1$,
+  \[
+  \bar V_{k,a_p}=\begin{pmatrix}\omega^{k-2}\mu_\lambda&0\\0&\omega\mu_{\lambda^{-1}}\end{pmatrix},
+  \]
+  where $\lambda=\ov{(k-1)a_p/p}\in\Fpb^\times$;
+  \item if $\val(a_p)>1$, $\bar V_{k,a_p}=\ind(\omega_2^{k-1})$.
+  \end{enumerate}
+\end{enumerate}
+\end{conjecture}
+
+Let us first examine the cases where $\bar V_{k,a_p}$ is known.
+
+\begin{proposition}\label{prop:6.2}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item If $k\leqslant p$, $\bar V_{k,a_p}=\ind(\omega_2^{k-1})$.
+\item If $a_p=0$ and $(k-1,p+1)=1$, $\bar V_{k,0}=\ind(\omega_2^{k-1})$.
+\item If $a_p=0$ and $(p+1)\mid(k-1)$,
+\[
+\bar V_{k,0}=\begin{pmatrix}\mu_{\sqrt{-1}}&0\\0&\mu_{-\sqrt{-1}}\end{pmatrix}\otimes\omega^{(k-1)/(p+1)}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $k\leqslant p$, this follows from [\textbf{8}, \S\,5] (see also [\textbf{3},
+\S\,4.1]) and, for $a_p=0$, from Proposition~\ref{prop:3.2}, bearing in mind that
+the reduction modulo $p$ of $\varepsilon_2$ restricted to inertia is the
+fundamental character $\omega_2$, and that $\omega_2^{p+1}$ is the restriction of
+$\omega$ to inertia.
+\end{proof}
+
+Conjecture~\ref{conj:6.1} is therefore true if $k\leqslant p$ or if $a_p=0$.
+
+\begin{corollary}\label{cor:6.3}
+Conjecture~\ref{conj:3.9} is true if $k\leqslant p$, or if $k\leqslant2p$ and
+$a_p=0$ (with $p\neq2$ if $k=4$).\tr{The original reads `$p\neq2$ si $k\neq4$',
+an evident misprint.}
+\end{corollary}
+
+\begin{remark}\label{rem:6.4}
+It is clear that (ii) and (iii) of Proposition~\ref{prop:6.2} should still be
+true for $a_p$ sufficiently close to $0$ ($p$-adically).
+\end{remark}
+
+\subsection{Numerical examples}
+
+Fix embeddings $\bar{\Q}\hookrightarrow\boldsymbol{C}$ and
+$\bar{\Q}\hookrightarrow\Qpb$. Let $N\in\Z_{\geqslant1}$ and let $f$ be a
+normalized cuspidal modular form on $\varGamma_1(N)$ of weight $k(f)\geqslant2$ and
+character $\chi$. We assume $(p,N)=1$, $f$ a newform which is an eigenvector of
+the Hecke operators $T_\ell$ for $\ell\nmid N$, and $f$ \emph{non}-ordinary at
+$p$. This last condition means $\val(a_p(f))>0$, where $a_p(f)$ is such that
+$T_p(f)=a_p(f)f$ (and $a_p(f)$ is viewed in $\Qpb$ via the chosen embeddings).
+
+Let $V_f:\Gal(\bar{\Q}/\Q)\to\GL_2(\Qpb)$ be the $p$-adic representation attached
+to $f$. Let us recall the classical theorem (see e.g.\ [\textbf{3}, \S\,4.3] for
+precise references).
+
+\begin{theorem}\label{thm:6.5}
+With the above notation, we have
+\[
+V_f|_{\Gal(\Qpb/\Q_p)}\simeq V_{k(f),a_p(f)\chi(p)^{1/2},\chi^{1/2}},
+\]
+where $\chi^{1/2}$ is an unramified character of $\Gal(\Qpb/\Q_p)$ whose square
+is $\chi|_{\Gal(\Qpb/\Q_p)}$. In particular, if $f$ is a form on $\varGamma_0(N)$, we
+have $V_f|_{\Gal(\Qpb/\Q_p)}\simeq V_{k(f),a_p(f)}$.
+\end{theorem}
+
+It is tempting to restrict oneself to computing the $\bar V_{k,a_p}$ for
+$V_{k,a_p}\simeq V_{k(f),a_p(f)}$. Apart from the numerical examples below, the
+only new case, to my knowledge, compared with \S\,6.1 is the following.
+
+\begin{theorem}[cf.\ {[\textbf{7}]}]\label{thm:6.6}
+With the above notation, assume that $f$ has weight $k=p+1$. Then
+$\bar V_{p+1,a_p(f)\chi(p)^{1/2}}\simeq\ind(\omega_2)$. In particular,
+Conjectures~\ref{conj:6.1} and~\ref{conj:3.9} are true in this case.
+\end{theorem}
+
+We now give several examples of values of $k$ and $a_p$ coming from eigenforms
+with trivial character and level prime to $p$, for which one observes that
+Conjecture~\ref{conj:6.1} (hence Conjecture~\ref{conj:3.9}) holds. These examples
+are taken from the large file [\textbf{9}], kindly created by D.~Savitt and
+W.~Stein for the author, which the interested reader may consult for further
+details on the modular forms giving the values $(k,a_p)$ below, or for (many)
+other explicit examples. A few words on the method. The above forms $f$ (assumed
+to have trivial character for simplicity) are all congruent modulo $p$, up to a
+`cyclotomic' twist, to eigenforms (not necessarily cuspidal) for the same
+congruence group but of weight between $2$ and $p+1$. Two eigenforms $f$ and $g$
+are said to be congruent modulo $p$ if, for all $\ell\nmid pN$,
+$\ov{a_\ell(f)}=\ov{a_\ell(g)}$ in $\Fpb$. In particular, by the \v{C}ebotarev
+theorem and Theorem~\ref{thm:6.5}, this implies
+$\bar V_{k(f),a_p(f)}\simeq(\bar V_g|_{\Gal(\Qpb/\Q_p)})^{\sss}\otimes\omega^i$ for
+some $i\in\Z_{\geqslant0}$ (with obvious notation). Now recall that
+$(\bar V_g|_{\Gal(\Qpb/\Q_p)})^{\sss}$ is known when $2\leqslant k(g)\leqslant p+1$:
+
+\begin{theorem}[Deligne, Serre, Fontaine, Edixhoven, cf.\ {[\textbf{7}]}]\label{thm:6.7}
+With the above notation,
+\[
+(\bar V_g|_{\Gal(\Qpb/\Q_p)})^{\sss}\simeq\omega^{k(g)-1}\mu_{\ov{a_p(g)}}\oplus\mu_{\ov{a_p(g)}^{-1}}
+\]
+if $g$ is ordinary at $p$, and
+\[
+(\bar V_g|_{\Gal(\Qpb/\Q_p)})^{\sss}\simeq\ind(\omega_2^{k(g)-1})
+\]
+otherwise.
+\end{theorem}
+
+Starting from $f$, the computer finds $g$ and $i$, whence
+$\bar V_{k(f),a_p(f)}$ by Theorem~\ref{thm:6.7}.
+
+\subsubsection*{Examples for \texorpdfstring{$p=3$}{p=3}}
+\begin{enumerate}[label=(\arabic*)]
+\item $p=3$, $k=6$, $a_p$ is a root of $x^2-3^2x-64\cdot3=0$ (so
+$\val(a_p)=\frac12<1$). There exists $f$ of weight $6$ on $\varGamma_0(26)$ such that
+$a_3(f)=a_p$, and there exists $g$ of weight $2$ on $\varGamma_0(26)$, non-ordinary
+at $3$, such that
+\[
+\bar V_{k,a_p}=\bar V_{6,a_3(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_3/\Q_3)})^{\sss}\simeq\ind(\omega_2)\simeq\ind(\omega_2^3).
+\]
+\item $p=3$, $k=6$, $a_p=3(1-a)$ where $a$ is a root of $x^2-x-16=0$ (so
+$\val(a_p)=1$). There exists $f$ of weight $6$ on $\varGamma_0(35)$ such that
+$a_3(f)=a_p$, and there exists $g$ of weight $2$ on $\varGamma_0(35)$, ordinary at
+$3$, such that $\ov{a_3(g)}=\bar a-1$ and
+\[
+\bar V_{k,a_p}=\bar V_{6,a_3(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_3/\Q_3)})^{\sss}\otimes\omega
+\simeq\begin{pmatrix}\omega^4\mu_{\ov{a_3(g)}}&0\\0&\omega\mu_{\ov{a_3(g)}^{-1}}\end{pmatrix}.
+\]
+Indeed, $\ov{a_3(g)}=\bar a-1=(6-1)\big(\ov{\tfrac13a_3(f)}\big)$ in $\bar{\F}_3$.
+\item $p=3$, $k=6$, $a_p=-2\cdot3^2$ (so $\val(a_p)=2>1$). There exists $f$ of
+weight $6$ on $\varGamma_0(17)$ such that $a_3(f)=a_p$, and there exists $g$ of
+weight $2$ on $\varGamma_0(17)$, non-ordinary at $3$, such that
+\[
+\bar V_{k,a_p}=\bar V_{6,a_3(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_3/\Q_3)})^{\sss}\otimes\omega\simeq\ind(\omega_2^5).
+\]
+\end{enumerate}
+
+\subsubsection*{Examples for \texorpdfstring{$p=5$}{p=5}}
+\begin{enumerate}[label=(\arabic*)]
+\item $p=5$, $k=8$, $a_p$ is a root of $x^2-72\cdot5=0$ (so
+$\val(a_p)=\frac12<1$). There exists $f$ of weight $8$ on $\varGamma_0(9)$ such that
+$a_5(f)=a_p$, and there exists $g$ of weight $4$ on $\varGamma_0(9)$, non-ordinary
+at $5$, such that
+\[
+\bar V_{k,a_p}=\bar V_{8,a_5(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_5/\Q_5)})^{\sss}\otimes\omega^2\simeq\ind(\omega_2^3).
+\]
+\item $p=5$, $k=10$, $a_p=36\cdot5^2-14\cdot5a$ where $a$ is a root of
+$x^2-9x-568=0$ (so $\val(a_p)=1$). There exists $f$ of weight $10$ on
+$\varGamma_0(21)$ such that $a_5(f)=a_p$, and there exists $g$ of weight $4$ on
+$\varGamma_0(21)$, ordinary at $5$, such that $\ov{a_5(g)}=-\bar a$ and
+\[
+\bar V_{k,a_p}=\bar V_{10,a_5(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_5/\Q_5)})^{\sss}\otimes\omega
+\simeq\begin{pmatrix}\omega^8\mu_{\ov{a_5(g)}}&0\\0&\omega\mu_{\ov{a_5(g)}^{-1}}\end{pmatrix}.
+\]
+Indeed, $\ov{a_5(g)}=-\bar a=(10-1)\big(\ov{\tfrac15a_5(f)}\big)$ in $\bar{\F}_5$.
+\item $p=5$, $k=8$, $a_p=-16\cdot5^2$ (so $\val(a_p)=2>1$). There exists $f$ of
+weight $8$ on $\varGamma_0(14)$ such that $a_5(f)=a_p$, and there exists $g$ of
+weight $2$ on $\varGamma_0(14)$, non-ordinary at $5$, such that
+\[
+\bar V_{k,a_p}=\bar V_{8,a_5(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_5/\Q_5)})^{\sss}\otimes\omega\simeq\ind(\omega_2^7).
+\]
+\end{enumerate}
+
+\subsubsection*{Examples for \texorpdfstring{$p=11$}{p=11}}
+\begin{enumerate}[label=(\arabic*)]
+\item $p=11$, $k=14$, $a_p=727\,757\cdot11+177a$ where $a$ is a root of
+$x^2-238\cdot11x-2\,461\,573\cdot11=0$ (so $\val(a_p)=\frac12<1$). There exists
+$f$ of weight $14$ on $\varGamma_0(8)$ such that $a_{11}(f)=a_p$, and there exists
+$g$ of weight $4$ on $\varGamma_0(8)$, non-ordinary at $11$, such that
+\[
+\bar V_{k,a_p}=\bar V_{14,a_{11}(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_{11}/\Q_{11})})^{\sss}\simeq\ind(\omega_2^3).
+\]
+\item $p=11$, $k=20$, $a_p=574\,606\,812\cdot11$ (so $\val(a_p)=1$). There exists
+$f$ of weight $20$ on $\varGamma_0(2)$ such that $a_{11}(f)=a_p$, and there exists
+$g$ of weight $8$ on $\varGamma_0(2)$, ordinary at $11$, such that
+$\ov{a_{11}(g)}=3$ and
+\[
+\bar V_{k,a_p}=\bar V_{20,a_{11}(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_{11}/\Q_{11})})^{\sss}\otimes\omega
+\simeq\begin{pmatrix}\omega^{18}\mu_{\ov{a_{11}(g)}}&0\\0&\omega\mu_{\ov{a_{11}(g)}^{-1}}\end{pmatrix}.
+\]
+Indeed, $\ov{a_{11}(g)}=3=8\cdot10=(20-1)\big(\ov{\tfrac1{11}a_{11}(f)}\big)$ in
+$\bar{\F}_{11}$.
+\item $p=11$, $k=16$, $a_p=-45\,660\cdot11^2$ (so $\val(a_p)=2>1$). There exists
+$f$ of weight $16$ on $\varGamma_0(8)$ such that $a_{11}(f)=a_p$, and there exists
+$g$ of weight $4$ on $\varGamma_0(8)$, non-ordinary at $11$, such that
+\[
+\bar V_{k,a_p}=\bar V_{16,a_{11}(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_{11}/\Q_{11})})^{\sss}\otimes\omega\simeq\ind(\omega_2^{15}).
+\]
+\end{enumerate}
+
+We finish with three examples where $p=2$ and $k=4=p+2$.
+\begin{enumerate}[label=(\arabic*)]
+\item $p=2$, $k=4$, $a_p$ is a root of $x^2-2x-2=0$ (so $\val(a_p)=\frac12<1$).
+There exists $f$ of weight $4$ on $\varGamma_0(11)$ such that $a_2(f)=a_p$, and
+there exists $g$ of weight $2$ on $\varGamma_0(11)$, non-ordinary at $2$, such that
+\[
+\bar V_{k,a_p}=\bar V_{4,a_2(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_2/\Q_2)})^{\sss}\simeq\ind(\omega_2)=\ind(\omega_2^2).
+\]
+\item $p=2$, $k=4$, $a_p=-2$ (so $\val(a_p)=1$). There exists $f$ of weight $4$ on
+$\varGamma_0(23)$ such that $a_2(f)=a_p$, and there exists $g$ of weight $2$ on
+$\varGamma_0(23)$, ordinary at $2$, such that $\ov{a_2(g)}=\lambda$, where
+$\lambda^2+\lambda+1=\lambda^2-\big(\ov{\tfrac12a_2(f)}\big)\lambda+1=0$ in
+$\bar{\F}_2$, and
+\[
+\bar V_{k,a_p}=\bar V_{4,a_2(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_2/\Q_2)})^{\sss}
+\simeq\begin{pmatrix}\mu_{\ov{a_2(g)}}&0\\0&\mu_{\ov{a_2(g)}^{-1}}\end{pmatrix}
+\simeq\begin{pmatrix}\mu_\lambda&0\\0&\mu_{\lambda^{-1}}\end{pmatrix}.
+\]
+\item $p=2$, $k=4$, $a_p=2^2$ (so $\val(a_p)=2>1$). There exists $f$ of weight
+$4$ on $\varGamma_0(21)$ such that $a_2(f)=a_p$, and there exists $g$ of weight $2$
+on $\varGamma_0(21)$, ordinary at $2$, such that $\ov{a_2(g)}=1$ and
+\[
+\bar V_{k,a_p}=\bar V_{4,a_2(f)}\simeq(\bar V_g|_{\Gal(\bar{\Q}_2/\Q_2)})^{\sss}
+\simeq\begin{pmatrix}\mu_{\ov{a_2(g)}}&0\\0&\mu_{\ov{a_2(g)}^{-1}}\end{pmatrix}
+\simeq\begin{pmatrix}\mu_1&0\\0&\mu_1\end{pmatrix}.
+\]
+Indeed, $1^2+1=0$ in $\bar{\F}_2$ (!).
+\end{enumerate}
+
+%======================================================================
+\begin{thebibliography}{13}
+\setlength{\itemsep}{2pt}
+\small
+
+\bibitem{BL} L.~\textsc{Barthel} and R.~\textsc{Livn\'e}, Irreducible modular
+representations of $\GL_2$ of a local field, \emph{Duke Math.\ J.}\ \textbf{75}
+(1994), 261--292.
+
+\bibitem{Br1} C.~\textsc{Breuil}, Sur quelques repr\'esentations modulaires et
+$p$-adiques de $\GL_2(\Q_p)$~I, \emph{Compositio Math.}, to appear.
+
+\bibitem{BM} C.~\textsc{Breuil} and A.~\textsc{M\'ezard}, Multiplicit\'es
+modulaires et repr\'esentations de $\GL_2(\Z_p)$ et de $\Gal(\Qpb/\Q_p)$ en
+$\ell=p$, \emph{Duke Math.\ J.}, to appear.
+
+\bibitem{Co} P.~\textsc{Colmez}, P\'eriodes des vari\'et\'es ab\'eliennes \`a
+multiplication complexe, \emph{Ann.\ Math.}\ \textbf{138} (1993), 625--683.
+
+\bibitem{CF} P.~\textsc{Colmez} and J.-M.~\textsc{Fontaine}, Construction des
+repr\'esentations $p$-adiques semi-stables, \emph{Invent.\ Math.}\ \textbf{140}
+(2000), 1--43.
+
+\bibitem{De} P.~\textsc{Deligne}, Formes modulaires et repr\'esentations de
+$\GL_2$, in \emph{Modular functions of one variable}, vol.~II, Lecture Notes,
+vol.~49, pp.~55--105 (1973).
+
+\bibitem{Ed} B.~\textsc{Edixhoven}, The weight in Serre's conjectures on modular
+forms, \emph{Invent.\ Math.}\ \textbf{109} (1992), 563--594.
+
+\bibitem{FL} J.-M.~\textsc{Fontaine} and G.~\textsc{Laffaille}, Construction des
+repr\'esentations $p$-adiques, \emph{Annals Sci.\ Ec.\ Norm.\ Super.}\
+\textbf{15} (1982), 547--608.
+
+\bibitem{SS} D.~\textsc{Savitt} and W.~\textsc{Stein}, Some data about the local
+representation attached to a newform of medium weight, available at
+\texttt{http://modular.fas.harvard.edu/breuil/}.
+
+\bibitem{SSt} P.~\textsc{Schneider} and U.~\textsc{Stuhler}, The cohomology of
+$p$-adic symmetric spaces, \emph{Invent.\ Math.}\ \textbf{105} (1991), 47--122.
+
+\bibitem{ST} P.~\textsc{Schneider} and J.~\textsc{Teitelbaum},
+$U(\mathfrak{g})$-finite locally analytic representations, \emph{Represent.\
+Theory} \textbf{5} (2001), 111--128.
+
+\bibitem{Se} J.-P.~\textsc{Serre}, Cours au Coll\`ege de France, 1987--1988.
+
+\bibitem{Vi} M.-F.~\textsc{Vign\'eras}, \emph{Repr\'esentations
+$\ell$-modulaires d'un groupe r\'eductif $p$-adique avec $\ell\neq p$}, Progress
+in Mathematics, vol.~137 (Birkh\"auser, 1996).
+
+\end{thebibliography}
+
+\end{document}
